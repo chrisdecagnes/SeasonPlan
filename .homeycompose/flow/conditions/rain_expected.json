@@ -1,0 +1,35 @@
+{
+  "title": {
+    "en": "Rain !{{is|is not}} expected within …",
+    "fr": "De la pluie !{{est|n'est pas}} prévue dans les …",
+    "nl": "Regen !{{wordt|wordt niet}} verwacht binnen …",
+    "de": "Regen !{{wird|wird nicht}} erwartet innerhalb …"
+  },
+  "titleFormatted": {
+    "en": "Rain !{{is|is not}} expected within [[hours]] h",
+    "fr": "De la pluie !{{est|n'est pas}} prévue dans les [[hours]] h",
+    "nl": "Regen !{{wordt|wordt niet}} verwacht binnen [[hours]] u",
+    "de": "Regen !{{wird|wird nicht}} erwartet innerhalb [[hours]] Std."
+  },
+  "args": [
+    {
+      "type": "number",
+      "name": "hours",
+      "title": {
+        "en": "Hours",
+        "fr": "Heures",
+        "nl": "Uren",
+        "de": "Stunden"
+      },
+      "min": 1,
+      "max": 24,
+      "step": 1,
+      "placeholder": {
+        "en": "2",
+        "fr": "2",
+        "nl": "2",
+        "de": "2"
+      }
+    }
+  ]
+}

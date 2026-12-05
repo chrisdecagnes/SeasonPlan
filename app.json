@@ -1,0 +1,2843 @@
+{
+  "_comment": "Ce fichier est généré depuis .homeycompose, ne pas modifier directement.",
+  "id": "fr.cpistre.seasonplan",
+  "version": "1.0.0",
+  "compatibility": ">=12.3.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "SeasonPlan",
+    "fr": "SeasonPlan",
+    "nl": "SeasonPlan",
+    "de": "SeasonPlan"
+  },
+  "description": {
+    "en": "The real season at home, heatwaves, rain, wind and dated weather alerts (Météo-France), for your schedules and Flows",
+    "fr": "La vraie saison à la maison, la canicule, la pluie, le vent et les alertes météo datées (Météo-France), pour vos programmes et vos Flows",
+    "nl": "Het echte seizoen thuis, hittegolven, regen, wind en weerwaarschuwingen met datum (Météo-France), voor je schema's en Flows",
+    "de": "Die echte Jahreszeit, Hitzewellen, Regen, Wind und datierte Wetterwarnungen (Météo-France), für Ihre Zeitpläne und Flows"
+  },
+  "category": [
+    "climate"
+  ],
+  "tags": {
+    "en": [
+      "season",
+      "winter",
+      "summer",
+      "heatwave",
+      "heating",
+      "air conditioning",
+      "schedule",
+      "weather",
+      "rain",
+      "wind",
+      "alerts"
+    ],
+    "fr": [
+      "saison",
+      "hiver",
+      "été",
+      "canicule",
+      "chauffage",
+      "climatisation",
+      "programmation",
+      "météo",
+      "pluie",
+      "vent",
+      "vigilance"
+    ],
+    "nl": [
+      "seizoen",
+      "winter",
+      "zomer",
+      "hittegolf",
+      "verwarming",
+      "airco",
+      "schema",
+      "weer",
+      "regen",
+      "wind",
+      "waarschuwingen"
+    ],
+    "de": [
+      "Jahreszeit",
+      "Winter",
+      "Sommer",
+      "Hitzewelle",
+      "Heizung",
+      "Klimaanlage",
+      "Zeitplan",
+      "Wetter",
+      "Regen",
+      "Wind",
+      "Unwetterwarnung"
+    ]
+  },
+  "permissions": [
+    "homey:manager:api",
+    "homey:manager:geolocation"
+  ],
+  "brandColor": "#2F9E44",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Christophe Pistre"
+  },
+  "source": "https://github.com/chrisdecagnes/SeasonPlan",
+  "bugs": {
+    "url": "https://github.com/chrisdecagnes/SeasonPlan/issues"
+  },
+  "support": "https://github.com/chrisdecagnes/SeasonPlan/issues",
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "getSensors": {
+      "method": "GET",
+      "path": "/sensors"
+    },
+    "putConfig": {
+      "method": "PUT",
+      "path": "/config"
+    },
+    "setSeason": {
+      "method": "POST",
+      "path": "/season"
+    },
+    "setHeatwave": {
+      "method": "POST",
+      "path": "/heatwave"
+    },
+    "getBackup": {
+      "method": "GET",
+      "path": "/backup"
+    },
+    "putBackup": {
+      "method": "PUT",
+      "path": "/backup"
+    },
+    "getWeather": {
+      "method": "GET",
+      "path": "/weather"
+    },
+    "putLocation": {
+      "method": "PUT",
+      "path": "/weather/location"
+    },
+    "getAlerts": {
+      "method": "GET",
+      "path": "/alerts"
+    },
+    "putAlertsConfig": {
+      "method": "PUT",
+      "path": "/alerts/config"
+    },
+    "putKey": {
+      "method": "PUT",
+      "path": "/alerts/key"
+    }
+  },
+  "capabilities": {
+    "seasonplan_alert": {
+      "type": "boolean",
+      "title": {
+        "en": "Weather alert in progress",
+        "fr": "Alerte météo en cours",
+        "nl": "Weerwaarschuwing actief",
+        "de": "Wetterwarnung aktiv"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/alert.svg",
+      "insightsTitleTrue": {
+        "en": "Alert started",
+        "fr": "Début d’alerte",
+        "nl": "Waarschuwing begonnen",
+        "de": "Warnung begonnen"
+      },
+      "insightsTitleFalse": {
+        "en": "Alert ended",
+        "fr": "Fin d’alerte",
+        "nl": "Waarschuwing beëindigd",
+        "de": "Warnung beendet"
+      }
+    },
+    "seasonplan_auto": {
+      "type": "boolean",
+      "title": {
+        "en": "Automatic season",
+        "fr": "Saison automatique",
+        "nl": "Automatisch seizoen",
+        "de": "Automatische Jahreszeit"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "insights": false,
+      "icon": "/assets/auto.svg"
+    },
+    "seasonplan_condition": {
+      "type": "enum",
+      "title": {
+        "en": "Weather",
+        "fr": "Temps",
+        "nl": "Weer",
+        "de": "Wetter"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": false,
+      "icon": "/assets/weather.svg",
+      "values": [
+        {
+          "id": "clear",
+          "title": {
+            "en": "Clear",
+            "fr": "Ensoleillé",
+            "nl": "Helder",
+            "de": "Klar"
+          }
+        },
+        {
+          "id": "partly_cloudy",
+          "title": {
+            "en": "Partly cloudy",
+            "fr": "Éclaircies",
+            "nl": "Half bewolkt",
+            "de": "Teilweise bewölkt"
+          }
+        },
+        {
+          "id": "cloudy",
+          "title": {
+            "en": "Cloudy",
+            "fr": "Couvert",
+            "nl": "Bewolkt",
+            "de": "Bewölkt"
+          }
+        },
+        {
+          "id": "fog",
+          "title": {
+            "en": "Fog",
+            "fr": "Brouillard",
+            "nl": "Mist",
+            "de": "Nebel"
+          }
+        },
+        {
+          "id": "drizzle",
+          "title": {
+            "en": "Drizzle",
+            "fr": "Bruine",
+            "nl": "Motregen",
+            "de": "Nieselregen"
+          }
+        },
+        {
+          "id": "rain",
+          "title": {
+            "en": "Rain",
+            "fr": "Pluie",
+            "nl": "Regen",
+            "de": "Regen"
+          }
+        },
+        {
+          "id": "showers",
+          "title": {
+            "en": "Showers",
+            "fr": "Averses",
+            "nl": "Buien",
+            "de": "Schauer"
+          }
+        },
+        {
+          "id": "snow",
+          "title": {
+            "en": "Snow",
+            "fr": "Neige",
+            "nl": "Sneeuw",
+            "de": "Schnee"
+          }
+        },
+        {
+          "id": "thunderstorm",
+          "title": {
+            "en": "Thunderstorm",
+            "fr": "Orage",
+            "nl": "Onweer",
+            "de": "Gewitter"
+          }
+        }
+      ]
+    },
+    "seasonplan_heatwave": {
+      "type": "boolean",
+      "title": {
+        "en": "Heatwave",
+        "fr": "Canicule",
+        "nl": "Hittegolf",
+        "de": "Hitzewelle"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "insights": true,
+      "icon": "/assets/heatwave.svg",
+      "insightsTitleTrue": {
+        "en": "Heatwave started",
+        "fr": "Début de canicule",
+        "nl": "Hittegolf begonnen",
+        "de": "Hitzewelle begonnen"
+      },
+      "insightsTitleFalse": {
+        "en": "Heatwave ended",
+        "fr": "Fin de canicule",
+        "nl": "Hittegolf voorbij",
+        "de": "Hitzewelle beendet"
+      }
+    },
+    "seasonplan_humidity": {
+      "type": "number",
+      "title": {
+        "en": "Outdoor humidity",
+        "fr": "Humidité extérieure",
+        "nl": "Luchtvochtigheid buiten",
+        "de": "Luftfeuchte außen"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": "%",
+      "decimals": 0,
+      "insights": true,
+      "icon": "/assets/humidity.svg"
+    },
+    "seasonplan_mean": {
+      "type": "number",
+      "title": {
+        "en": "Average outdoor temperature",
+        "fr": "Température extérieure moyenne",
+        "nl": "Gemiddelde buitentemperatuur",
+        "de": "Durchschnittliche Außentemperatur"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": "°C",
+      "decimals": 1,
+      "insights": true,
+      "icon": "/assets/mean.svg"
+    },
+    "seasonplan_next_alert": {
+      "type": "string",
+      "title": {
+        "en": "Next alert",
+        "fr": "Prochaine alerte",
+        "nl": "Volgende waarschuwing",
+        "de": "Nächste Warnung"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": false,
+      "icon": "/assets/alert.svg"
+    },
+    "seasonplan_rain_next": {
+      "type": "number",
+      "title": {
+        "en": "Rain in the next 2 h",
+        "fr": "Pluie dans les 2 h",
+        "nl": "Regen komende 2 u",
+        "de": "Regen nächste 2 Std."
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": "mm",
+      "decimals": 1,
+      "insights": false,
+      "icon": "/assets/rain.svg"
+    },
+    "seasonplan_rain_rate": {
+      "type": "number",
+      "title": {
+        "en": "Rain now",
+        "fr": "Pluie en ce moment",
+        "nl": "Regen nu",
+        "de": "Regen jetzt"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": "mm/h",
+      "decimals": 1,
+      "insights": true,
+      "icon": "/assets/rain.svg"
+    },
+    "seasonplan_rain_today": {
+      "type": "number",
+      "title": {
+        "en": "Rain today",
+        "fr": "Pluie aujourd’hui",
+        "nl": "Regen vandaag",
+        "de": "Regen heute"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": "mm",
+      "decimals": 1,
+      "insights": true,
+      "icon": "/assets/rain.svg"
+    },
+    "seasonplan_raining": {
+      "type": "boolean",
+      "title": {
+        "en": "Raining",
+        "fr": "Il pleut",
+        "nl": "Het regent",
+        "de": "Es regnet"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "icon": "/assets/rain.svg",
+      "insightsTitleTrue": {
+        "en": "Rain started",
+        "fr": "Début de pluie",
+        "nl": "Regen begonnen",
+        "de": "Regen begonnen"
+      },
+      "insightsTitleFalse": {
+        "en": "Rain stopped",
+        "fr": "Fin de pluie",
+        "nl": "Regen gestopt",
+        "de": "Regen aufgehört"
+      }
+    },
+    "seasonplan_season": {
+      "type": "enum",
+      "title": {
+        "en": "Season",
+        "fr": "Saison",
+        "nl": "Seizoen",
+        "de": "Jahreszeit"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "insights": false,
+      "icon": "/assets/season.svg",
+      "values": [
+        {
+          "id": "winter",
+          "title": {
+            "en": "Winter",
+            "fr": "Hiver",
+            "nl": "Winter",
+            "de": "Winter"
+          }
+        },
+        {
+          "id": "spring",
+          "title": {
+            "en": "Spring",
+            "fr": "Printemps",
+            "nl": "Lente",
+            "de": "Frühling"
+          }
+        },
+        {
+          "id": "summer",
+          "title": {
+            "en": "Summer",
+            "fr": "Été",
+            "nl": "Zomer",
+            "de": "Sommer"
+          }
+        },
+        {
+          "id": "autumn",
+          "title": {
+            "en": "Autumn",
+            "fr": "Automne",
+            "nl": "Herfst",
+            "de": "Herbst"
+          }
+        }
+      ]
+    },
+    "seasonplan_vigilance": {
+      "type": "enum",
+      "title": {
+        "en": "Météo-France vigilance",
+        "fr": "Vigilance Météo-France",
+        "nl": "Météo-France-waarschuwing",
+        "de": "Météo-France-Warnstufe"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": false,
+      "icon": "/assets/alert.svg",
+      "values": [
+        {
+          "id": "green",
+          "title": {
+            "en": "Green",
+            "fr": "Verte",
+            "nl": "Groen",
+            "de": "Grün"
+          }
+        },
+        {
+          "id": "yellow",
+          "title": {
+            "en": "Yellow",
+            "fr": "Jaune",
+            "nl": "Geel",
+            "de": "Gelb"
+          }
+        },
+        {
+          "id": "orange",
+          "title": {
+            "en": "Orange",
+            "fr": "Orange",
+            "nl": "Oranje",
+            "de": "Orange"
+          }
+        },
+        {
+          "id": "red",
+          "title": {
+            "en": "Red",
+            "fr": "Rouge",
+            "nl": "Rood",
+            "de": "Rot"
+          }
+        }
+      ]
+    },
+    "seasonplan_weather_temp": {
+      "type": "number",
+      "title": {
+        "en": "Outdoor temperature (forecast)",
+        "fr": "Température extérieure (météo)",
+        "nl": "Buitentemperatuur (weer)",
+        "de": "Außentemperatur (Wetter)"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": "°C",
+      "decimals": 1,
+      "insights": true,
+      "icon": "/assets/mean.svg"
+    }
+  },
+  "drivers": [
+    {
+      "id": "season",
+      "name": {
+        "en": "Season",
+        "fr": "Saison",
+        "nl": "Seizoen",
+        "de": "Jahreszeit"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "seasonplan_season",
+        "seasonplan_heatwave",
+        "seasonplan_auto",
+        "seasonplan_mean"
+      ],
+      "capabilitiesOptions": {},
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [],
+      "images": {
+        "small": "/drivers/season/assets/images/small.png",
+        "large": "/drivers/season/assets/images/large.png",
+        "xlarge": "/drivers/season/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "name": {
+        "en": "Weather",
+        "fr": "Météo",
+        "nl": "Weer",
+        "de": "Wetter"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "seasonplan_condition",
+        "seasonplan_next_alert",
+        "seasonplan_vigilance",
+        "seasonplan_alert",
+        "seasonplan_weather_temp",
+        "seasonplan_humidity",
+        "seasonplan_raining",
+        "seasonplan_rain_rate",
+        "seasonplan_rain_next",
+        "seasonplan_rain_today",
+        "measure_wind_strength",
+        "measure_gust_strength",
+        "measure_wind_angle"
+      ],
+      "capabilitiesOptions": {
+        "measure_wind_strength": {
+          "units": {
+            "en": "km/h"
+          }
+        },
+        "measure_gust_strength": {
+          "units": {
+            "en": "km/h"
+          }
+        }
+      },
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [
+        "cloud"
+      ],
+      "images": {
+        "small": "/drivers/weather/assets/images/small.png",
+        "large": "/drivers/weather/assets/images/large.png",
+        "xlarge": "/drivers/weather/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ]
+    }
+  ],
+  "widgets": {
+    "saison-meteo": {
+      "name": {
+        "en": "Season and weather",
+        "fr": "Saison et météo",
+        "nl": "Seizoen en weer",
+        "de": "Jahreszeit und Wetter"
+      },
+      "height": 220,
+      "transparent": false,
+      "settings": [
+        {
+          "id": "show_weather",
+          "type": "checkbox",
+          "value": true,
+          "title": {
+            "en": "Show the weather",
+            "fr": "Afficher la météo",
+            "nl": "Weer tonen",
+            "de": "Wetter anzeigen"
+          }
+        },
+        {
+          "id": "show_chart",
+          "type": "checkbox",
+          "value": true,
+          "title": {
+            "en": "Show rain and gusts for the next 24 h",
+            "fr": "Afficher pluie et rafales des 24 h",
+            "nl": "Regen en windstoten komende 24 u tonen",
+            "de": "Regen und Böen der nächsten 24 Std. anzeigen"
+          }
+        },
+        {
+          "id": "show_alerts",
+          "type": "checkbox",
+          "value": true,
+          "title": {
+            "en": "Show weather alerts",
+            "fr": "Afficher les alertes météo",
+            "nl": "Weerwaarschuwingen tonen",
+            "de": "Wetterwarnungen anzeigen"
+          }
+        }
+      ],
+      "api": {
+        "getState": {
+          "method": "GET",
+          "path": "/state"
+        }
+      }
+    }
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "alert_announced",
+        "title": {
+          "en": "A weather alert is announced",
+          "fr": "Une alerte météo est annoncée",
+          "nl": "Een weerwaarschuwing is aangekondigd",
+          "de": "Eine Wetterwarnung wird angekündigt"
+        },
+        "titleFormatted": {
+          "en": "An alert [[phenomenon]] ([[level]]) is announced",
+          "fr": "Une alerte [[phenomenon]] ([[level]]) est annoncée",
+          "nl": "Een waarschuwing [[phenomenon]] ([[level]]) is aangekondigd",
+          "de": "Eine Warnung [[phenomenon]] ([[level]]) wird angekündigt"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "phenomenon",
+            "title": {
+              "en": "Phenomenon",
+              "fr": "Phénomène",
+              "nl": "Verschijnsel",
+              "de": "Phänomen"
+            },
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "any",
+                  "fr": "toutes",
+                  "nl": "alle",
+                  "de": "alle"
+                }
+              },
+              {
+                "id": "wind",
+                "title": {
+                  "en": "wind",
+                  "fr": "vent",
+                  "nl": "wind",
+                  "de": "Wind"
+                }
+              },
+              {
+                "id": "rain",
+                "title": {
+                  "en": "heavy rain",
+                  "fr": "forte pluie",
+                  "nl": "zware regen",
+                  "de": "Starkregen"
+                }
+              },
+              {
+                "id": "storm",
+                "title": {
+                  "en": "thunderstorms",
+                  "fr": "orages",
+                  "nl": "onweer",
+                  "de": "Gewitter"
+                }
+              },
+              {
+                "id": "flood",
+                "title": {
+                  "en": "floods",
+                  "fr": "crues",
+                  "nl": "overstromingen",
+                  "de": "Hochwasser"
+                }
+              },
+              {
+                "id": "snow",
+                "title": {
+                  "en": "snow / ice",
+                  "fr": "neige / verglas",
+                  "nl": "sneeuw / ijzel",
+                  "de": "Schnee / Glätte"
+                }
+              },
+              {
+                "id": "heat",
+                "title": {
+                  "en": "heatwave",
+                  "fr": "canicule",
+                  "nl": "hittegolf",
+                  "de": "Hitzewelle"
+                }
+              },
+              {
+                "id": "cold",
+                "title": {
+                  "en": "extreme cold",
+                  "fr": "grand froid",
+                  "nl": "strenge kou",
+                  "de": "Strenge Kälte"
+                }
+              },
+              {
+                "id": "avalanche",
+                "title": {
+                  "en": "avalanches",
+                  "fr": "avalanches",
+                  "nl": "lawines",
+                  "de": "Lawinen"
+                }
+              },
+              {
+                "id": "waves",
+                "title": {
+                  "en": "waves / submersion",
+                  "fr": "vagues-submersion",
+                  "nl": "golven / overstroming",
+                  "de": "Wellen / Überflutung"
+                }
+              },
+              {
+                "id": "frost",
+                "title": {
+                  "en": "frost",
+                  "fr": "gel",
+                  "nl": "vorst",
+                  "de": "Frost"
+                }
+              }
+            ]
+          },
+          {
+            "type": "dropdown",
+            "name": "level",
+            "title": {
+              "en": "Minimum level",
+              "fr": "Niveau minimum",
+              "nl": "Minimaal niveau",
+              "de": "Mindeststufe"
+            },
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "any (incl. local forecast)",
+                  "fr": "toutes (prévisions locales comprises)",
+                  "nl": "alle (incl. lokale voorspelling)",
+                  "de": "alle (inkl. lokale Vorhersage)"
+                }
+              },
+              {
+                "id": "yellow",
+                "title": {
+                  "en": "yellow vigilance",
+                  "fr": "vigilance jaune",
+                  "nl": "code geel",
+                  "de": "Warnstufe Gelb"
+                }
+              },
+              {
+                "id": "orange",
+                "title": {
+                  "en": "orange vigilance",
+                  "fr": "vigilance orange",
+                  "nl": "code oranje",
+                  "de": "Warnstufe Orange"
+                }
+              },
+              {
+                "id": "red",
+                "title": {
+                  "en": "red vigilance",
+                  "fr": "vigilance rouge",
+                  "nl": "code rood",
+                  "de": "Warnstufe Rot"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "phenomenon",
+            "type": "string",
+            "title": {
+              "en": "Phenomenon",
+              "fr": "Phénomène",
+              "nl": "Verschijnsel",
+              "de": "Phänomen"
+            },
+            "example": {
+              "en": "wind",
+              "fr": "vent",
+              "nl": "wind",
+              "de": "Wind"
+            }
+          },
+          {
+            "name": "level",
+            "type": "string",
+            "title": {
+              "en": "Level",
+              "fr": "Niveau",
+              "nl": "Niveau",
+              "de": "Stufe"
+            },
+            "example": {
+              "en": "yellow",
+              "fr": "jaune",
+              "nl": "geel",
+              "de": "gelb"
+            }
+          },
+          {
+            "name": "begin",
+            "type": "string",
+            "title": {
+              "en": "Start (date and time)",
+              "fr": "Début (date et heure)",
+              "nl": "Begin (datum en tijd)",
+              "de": "Beginn (Datum und Uhrzeit)"
+            },
+            "example": {
+              "en": "Sat 5 Dec, 14:00",
+              "fr": "sam. 5 déc., 14:00",
+              "nl": "za 5 dec, 14:00",
+              "de": "Sa., 5. Dez., 14:00"
+            }
+          },
+          {
+            "name": "end",
+            "type": "string",
+            "title": {
+              "en": "End (date and time)",
+              "fr": "Fin (date et heure)",
+              "nl": "Einde (datum en tijd)",
+              "de": "Ende (Datum und Uhrzeit)"
+            },
+            "example": {
+              "en": "Sat 5 Dec, 19:00",
+              "fr": "sam. 5 déc., 19:00",
+              "nl": "za 5 dec, 19:00",
+              "de": "Sa., 5. Dez., 19:00"
+            }
+          },
+          {
+            "name": "hours",
+            "type": "number",
+            "title": {
+              "en": "Hours before start",
+              "fr": "Heures avant le début",
+              "nl": "Uren tot begin",
+              "de": "Stunden bis Beginn"
+            },
+            "example": 2
+          },
+          {
+            "name": "peak",
+            "type": "number",
+            "title": {
+              "en": "Peak (km/h, mm/h or °C)",
+              "fr": "Pic (km/h, mm/h ou °C)",
+              "nl": "Piek (km/u, mm/u of °C)",
+              "de": "Spitze (km/h, mm/h oder °C)"
+            },
+            "example": 62
+          }
+        ]
+      },
+      {
+        "id": "alert_ended",
+        "title": {
+          "en": "A weather alert ends",
+          "fr": "Une alerte météo se termine",
+          "nl": "Een weerwaarschuwing eindigt",
+          "de": "Eine Wetterwarnung endet"
+        },
+        "titleFormatted": {
+          "en": "An alert [[phenomenon]] ([[level]]) ends",
+          "fr": "Une alerte [[phenomenon]] ([[level]]) se termine",
+          "nl": "Een waarschuwing [[phenomenon]] ([[level]]) eindigt",
+          "de": "Eine Warnung [[phenomenon]] ([[level]]) endet"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "phenomenon",
+            "title": {
+              "en": "Phenomenon",
+              "fr": "Phénomène",
+              "nl": "Verschijnsel",
+              "de": "Phänomen"
+            },
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "any",
+                  "fr": "toutes",
+                  "nl": "alle",
+                  "de": "alle"
+                }
+              },
+              {
+                "id": "wind",
+                "title": {
+                  "en": "wind",
+                  "fr": "vent",
+                  "nl": "wind",
+                  "de": "Wind"
+                }
+              },
+              {
+                "id": "rain",
+                "title": {
+                  "en": "heavy rain",
+                  "fr": "forte pluie",
+                  "nl": "zware regen",
+                  "de": "Starkregen"
+                }
+              },
+              {
+                "id": "storm",
+                "title": {
+                  "en": "thunderstorms",
+                  "fr": "orages",
+                  "nl": "onweer",
+                  "de": "Gewitter"
+                }
+              },
+              {
+                "id": "flood",
+                "title": {
+                  "en": "floods",
+                  "fr": "crues",
+                  "nl": "overstromingen",
+                  "de": "Hochwasser"
+                }
+              },
+              {
+                "id": "snow",
+                "title": {
+                  "en": "snow / ice",
+                  "fr": "neige / verglas",
+                  "nl": "sneeuw / ijzel",
+                  "de": "Schnee / Glätte"
+                }
+              },
+              {
+                "id": "heat",
+                "title": {
+                  "en": "heatwave",
+                  "fr": "canicule",
+                  "nl": "hittegolf",
+                  "de": "Hitzewelle"
+                }
+              },
+              {
+                "id": "cold",
+                "title": {
+                  "en": "extreme cold",
+                  "fr": "grand froid",
+                  "nl": "strenge kou",
+                  "de": "Strenge Kälte"
+                }
+              },
+              {
+                "id": "avalanche",
+                "title": {
+                  "en": "avalanches",
+                  "fr": "avalanches",
+                  "nl": "lawines",
+                  "de": "Lawinen"
+                }
+              },
+              {
+                "id": "waves",
+                "title": {
+                  "en": "waves / submersion",
+                  "fr": "vagues-submersion",
+                  "nl": "golven / overstroming",
+                  "de": "Wellen / Überflutung"
+                }
+              },
+              {
+                "id": "frost",
+                "title": {
+                  "en": "frost",
+                  "fr": "gel",
+                  "nl": "vorst",
+                  "de": "Frost"
+                }
+              }
+            ]
+          },
+          {
+            "type": "dropdown",
+            "name": "level",
+            "title": {
+              "en": "Minimum level",
+              "fr": "Niveau minimum",
+              "nl": "Minimaal niveau",
+              "de": "Mindeststufe"
+            },
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "any (incl. local forecast)",
+                  "fr": "toutes (prévisions locales comprises)",
+                  "nl": "alle (incl. lokale voorspelling)",
+                  "de": "alle (inkl. lokale Vorhersage)"
+                }
+              },
+              {
+                "id": "yellow",
+                "title": {
+                  "en": "yellow vigilance",
+                  "fr": "vigilance jaune",
+                  "nl": "code geel",
+                  "de": "Warnstufe Gelb"
+                }
+              },
+              {
+                "id": "orange",
+                "title": {
+                  "en": "orange vigilance",
+                  "fr": "vigilance orange",
+                  "nl": "code oranje",
+                  "de": "Warnstufe Orange"
+                }
+              },
+              {
+                "id": "red",
+                "title": {
+                  "en": "red vigilance",
+                  "fr": "vigilance rouge",
+                  "nl": "code rood",
+                  "de": "Warnstufe Rot"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "phenomenon",
+            "type": "string",
+            "title": {
+              "en": "Phenomenon",
+              "fr": "Phénomène",
+              "nl": "Verschijnsel",
+              "de": "Phänomen"
+            },
+            "example": {
+              "en": "wind",
+              "fr": "vent",
+              "nl": "wind",
+              "de": "Wind"
+            }
+          },
+          {
+            "name": "level",
+            "type": "string",
+            "title": {
+              "en": "Level",
+              "fr": "Niveau",
+              "nl": "Niveau",
+              "de": "Stufe"
+            },
+            "example": {
+              "en": "yellow",
+              "fr": "jaune",
+              "nl": "geel",
+              "de": "gelb"
+            }
+          },
+          {
+            "name": "begin",
+            "type": "string",
+            "title": {
+              "en": "Start (date and time)",
+              "fr": "Début (date et heure)",
+              "nl": "Begin (datum en tijd)",
+              "de": "Beginn (Datum und Uhrzeit)"
+            },
+            "example": {
+              "en": "Sat 5 Dec, 14:00",
+              "fr": "sam. 5 déc., 14:00",
+              "nl": "za 5 dec, 14:00",
+              "de": "Sa., 5. Dez., 14:00"
+            }
+          },
+          {
+            "name": "end",
+            "type": "string",
+            "title": {
+              "en": "End (date and time)",
+              "fr": "Fin (date et heure)",
+              "nl": "Einde (datum en tijd)",
+              "de": "Ende (Datum und Uhrzeit)"
+            },
+            "example": {
+              "en": "Sat 5 Dec, 19:00",
+              "fr": "sam. 5 déc., 19:00",
+              "nl": "za 5 dec, 19:00",
+              "de": "Sa., 5. Dez., 19:00"
+            }
+          },
+          {
+            "name": "hours",
+            "type": "number",
+            "title": {
+              "en": "Hours before start",
+              "fr": "Heures avant le début",
+              "nl": "Uren tot begin",
+              "de": "Stunden bis Beginn"
+            },
+            "example": 2
+          },
+          {
+            "name": "peak",
+            "type": "number",
+            "title": {
+              "en": "Peak (km/h, mm/h or °C)",
+              "fr": "Pic (km/h, mm/h ou °C)",
+              "nl": "Piek (km/u, mm/u of °C)",
+              "de": "Spitze (km/h, mm/h oder °C)"
+            },
+            "example": 62
+          }
+        ]
+      },
+      {
+        "id": "alert_soon",
+        "title": {
+          "en": "A weather alert starts within …",
+          "fr": "Une alerte météo commence dans moins de …",
+          "nl": "Een weerwaarschuwing begint binnen …",
+          "de": "Eine Wetterwarnung beginnt in weniger als …"
+        },
+        "titleFormatted": {
+          "en": "An alert [[phenomenon]] ([[level]]) starts within [[hours]] h",
+          "fr": "Une alerte [[phenomenon]] ([[level]]) commence dans moins de [[hours]] h",
+          "nl": "Een waarschuwing [[phenomenon]] ([[level]]) begint binnen [[hours]] u",
+          "de": "Eine Warnung [[phenomenon]] ([[level]]) beginnt in weniger als [[hours]] Std."
+        },
+        "hint": {
+          "en": "Fires once per alert, e.g. 1 h before gusts to raise the blinds.",
+          "fr": "Se déclenche une fois par alerte, par ex. 1 h avant les rafales pour relever les stores.",
+          "nl": "Gaat één keer per waarschuwing af, bv. 1 u voor windstoten om de zonwering op te halen.",
+          "de": "Löst einmal pro Warnung aus, z. B. 1 Std. vor Böen, um die Markisen einzufahren."
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "phenomenon",
+            "title": {
+              "en": "Phenomenon",
+              "fr": "Phénomène",
+              "nl": "Verschijnsel",
+              "de": "Phänomen"
+            },
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "any",
+                  "fr": "toutes",
+                  "nl": "alle",
+                  "de": "alle"
+                }
+              },
+              {
+                "id": "wind",
+                "title": {
+                  "en": "wind",
+                  "fr": "vent",
+                  "nl": "wind",
+                  "de": "Wind"
+                }
+              },
+              {
+                "id": "rain",
+                "title": {
+                  "en": "heavy rain",
+                  "fr": "forte pluie",
+                  "nl": "zware regen",
+                  "de": "Starkregen"
+                }
+              },
+              {
+                "id": "storm",
+                "title": {
+                  "en": "thunderstorms",
+                  "fr": "orages",
+                  "nl": "onweer",
+                  "de": "Gewitter"
+                }
+              },
+              {
+                "id": "flood",
+                "title": {
+                  "en": "floods",
+                  "fr": "crues",
+                  "nl": "overstromingen",
+                  "de": "Hochwasser"
+                }
+              },
+              {
+                "id": "snow",
+                "title": {
+                  "en": "snow / ice",
+                  "fr": "neige / verglas",
+                  "nl": "sneeuw / ijzel",
+                  "de": "Schnee / Glätte"
+                }
+              },
+              {
+                "id": "heat",
+                "title": {
+                  "en": "heatwave",
+                  "fr": "canicule",
+                  "nl": "hittegolf",
+                  "de": "Hitzewelle"
+                }
+              },
+              {
+                "id": "cold",
+                "title": {
+                  "en": "extreme cold",
+                  "fr": "grand froid",
+                  "nl": "strenge kou",
+                  "de": "Strenge Kälte"
+                }
+              },
+              {
+                "id": "avalanche",
+                "title": {
+                  "en": "avalanches",
+                  "fr": "avalanches",
+                  "nl": "lawines",
+                  "de": "Lawinen"
+                }
+              },
+              {
+                "id": "waves",
+                "title": {
+                  "en": "waves / submersion",
+                  "fr": "vagues-submersion",
+                  "nl": "golven / overstroming",
+                  "de": "Wellen / Überflutung"
+                }
+              },
+              {
+                "id": "frost",
+                "title": {
+                  "en": "frost",
+                  "fr": "gel",
+                  "nl": "vorst",
+                  "de": "Frost"
+                }
+              }
+            ]
+          },
+          {
+            "type": "dropdown",
+            "name": "level",
+            "title": {
+              "en": "Minimum level",
+              "fr": "Niveau minimum",
+              "nl": "Minimaal niveau",
+              "de": "Mindeststufe"
+            },
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "any (incl. local forecast)",
+                  "fr": "toutes (prévisions locales comprises)",
+                  "nl": "alle (incl. lokale voorspelling)",
+                  "de": "alle (inkl. lokale Vorhersage)"
+                }
+              },
+              {
+                "id": "yellow",
+                "title": {
+                  "en": "yellow vigilance",
+                  "fr": "vigilance jaune",
+                  "nl": "code geel",
+                  "de": "Warnstufe Gelb"
+                }
+              },
+              {
+                "id": "orange",
+                "title": {
+                  "en": "orange vigilance",
+                  "fr": "vigilance orange",
+                  "nl": "code oranje",
+                  "de": "Warnstufe Orange"
+                }
+              },
+              {
+                "id": "red",
+                "title": {
+                  "en": "red vigilance",
+                  "fr": "vigilance rouge",
+                  "nl": "code rood",
+                  "de": "Warnstufe Rot"
+                }
+              }
+            ]
+          },
+          {
+            "type": "number",
+            "name": "hours",
+            "title": {
+              "en": "Hours",
+              "fr": "Heures",
+              "nl": "Uren",
+              "de": "Stunden"
+            },
+            "min": 0,
+            "max": 48,
+            "step": 0.5,
+            "placeholder": {
+              "en": "2",
+              "fr": "2",
+              "nl": "2",
+              "de": "2"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "phenomenon",
+            "type": "string",
+            "title": {
+              "en": "Phenomenon",
+              "fr": "Phénomène",
+              "nl": "Verschijnsel",
+              "de": "Phänomen"
+            },
+            "example": {
+              "en": "wind",
+              "fr": "vent",
+              "nl": "wind",
+              "de": "Wind"
+            }
+          },
+          {
+            "name": "level",
+            "type": "string",
+            "title": {
+              "en": "Level",
+              "fr": "Niveau",
+              "nl": "Niveau",
+              "de": "Stufe"
+            },
+            "example": {
+              "en": "yellow",
+              "fr": "jaune",
+              "nl": "geel",
+              "de": "gelb"
+            }
+          },
+          {
+            "name": "begin",
+            "type": "string",
+            "title": {
+              "en": "Start (date and time)",
+              "fr": "Début (date et heure)",
+              "nl": "Begin (datum en tijd)",
+              "de": "Beginn (Datum und Uhrzeit)"
+            },
+            "example": {
+              "en": "Sat 5 Dec, 14:00",
+              "fr": "sam. 5 déc., 14:00",
+              "nl": "za 5 dec, 14:00",
+              "de": "Sa., 5. Dez., 14:00"
+            }
+          },
+          {
+            "name": "end",
+            "type": "string",
+            "title": {
+              "en": "End (date and time)",
+              "fr": "Fin (date et heure)",
+              "nl": "Einde (datum en tijd)",
+              "de": "Ende (Datum und Uhrzeit)"
+            },
+            "example": {
+              "en": "Sat 5 Dec, 19:00",
+              "fr": "sam. 5 déc., 19:00",
+              "nl": "za 5 dec, 19:00",
+              "de": "Sa., 5. Dez., 19:00"
+            }
+          },
+          {
+            "name": "hours",
+            "type": "number",
+            "title": {
+              "en": "Hours before start",
+              "fr": "Heures avant le début",
+              "nl": "Uren tot begin",
+              "de": "Stunden bis Beginn"
+            },
+            "example": 2
+          },
+          {
+            "name": "peak",
+            "type": "number",
+            "title": {
+              "en": "Peak (km/h, mm/h or °C)",
+              "fr": "Pic (km/h, mm/h ou °C)",
+              "nl": "Piek (km/u, mm/u of °C)",
+              "de": "Spitze (km/h, mm/h oder °C)"
+            },
+            "example": 62
+          }
+        ]
+      },
+      {
+        "id": "alert_started",
+        "title": {
+          "en": "A weather alert starts",
+          "fr": "Une alerte météo commence",
+          "nl": "Een weerwaarschuwing begint",
+          "de": "Eine Wetterwarnung beginnt"
+        },
+        "titleFormatted": {
+          "en": "An alert [[phenomenon]] ([[level]]) starts",
+          "fr": "Une alerte [[phenomenon]] ([[level]]) commence",
+          "nl": "Een waarschuwing [[phenomenon]] ([[level]]) begint",
+          "de": "Eine Warnung [[phenomenon]] ([[level]]) beginnt"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "phenomenon",
+            "title": {
+              "en": "Phenomenon",
+              "fr": "Phénomène",
+              "nl": "Verschijnsel",
+              "de": "Phänomen"
+            },
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "any",
+                  "fr": "toutes",
+                  "nl": "alle",
+                  "de": "alle"
+                }
+              },
+              {
+                "id": "wind",
+                "title": {
+                  "en": "wind",
+                  "fr": "vent",
+                  "nl": "wind",
+                  "de": "Wind"
+                }
+              },
+              {
+                "id": "rain",
+                "title": {
+                  "en": "heavy rain",
+                  "fr": "forte pluie",
+                  "nl": "zware regen",
+                  "de": "Starkregen"
+                }
+              },
+              {
+                "id": "storm",
+                "title": {
+                  "en": "thunderstorms",
+                  "fr": "orages",
+                  "nl": "onweer",
+                  "de": "Gewitter"
+                }
+              },
+              {
+                "id": "flood",
+                "title": {
+                  "en": "floods",
+                  "fr": "crues",
+                  "nl": "overstromingen",
+                  "de": "Hochwasser"
+                }
+              },
+              {
+                "id": "snow",
+                "title": {
+                  "en": "snow / ice",
+                  "fr": "neige / verglas",
+                  "nl": "sneeuw / ijzel",
+                  "de": "Schnee / Glätte"
+                }
+              },
+              {
+                "id": "heat",
+                "title": {
+                  "en": "heatwave",
+                  "fr": "canicule",
+                  "nl": "hittegolf",
+                  "de": "Hitzewelle"
+                }
+              },
+              {
+                "id": "cold",
+                "title": {
+                  "en": "extreme cold",
+                  "fr": "grand froid",
+                  "nl": "strenge kou",
+                  "de": "Strenge Kälte"
+                }
+              },
+              {
+                "id": "avalanche",
+                "title": {
+                  "en": "avalanches",
+                  "fr": "avalanches",
+                  "nl": "lawines",
+                  "de": "Lawinen"
+                }
+              },
+              {
+                "id": "waves",
+                "title": {
+                  "en": "waves / submersion",
+                  "fr": "vagues-submersion",
+                  "nl": "golven / overstroming",
+                  "de": "Wellen / Überflutung"
+                }
+              },
+              {
+                "id": "frost",
+                "title": {
+                  "en": "frost",
+                  "fr": "gel",
+                  "nl": "vorst",
+                  "de": "Frost"
+                }
+              }
+            ]
+          },
+          {
+            "type": "dropdown",
+            "name": "level",
+            "title": {
+              "en": "Minimum level",
+              "fr": "Niveau minimum",
+              "nl": "Minimaal niveau",
+              "de": "Mindeststufe"
+            },
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "any (incl. local forecast)",
+                  "fr": "toutes (prévisions locales comprises)",
+                  "nl": "alle (incl. lokale voorspelling)",
+                  "de": "alle (inkl. lokale Vorhersage)"
+                }
+              },
+              {
+                "id": "yellow",
+                "title": {
+                  "en": "yellow vigilance",
+                  "fr": "vigilance jaune",
+                  "nl": "code geel",
+                  "de": "Warnstufe Gelb"
+                }
+              },
+              {
+                "id": "orange",
+                "title": {
+                  "en": "orange vigilance",
+                  "fr": "vigilance orange",
+                  "nl": "code oranje",
+                  "de": "Warnstufe Orange"
+                }
+              },
+              {
+                "id": "red",
+                "title": {
+                  "en": "red vigilance",
+                  "fr": "vigilance rouge",
+                  "nl": "code rood",
+                  "de": "Warnstufe Rot"
+                }
+              }
+            ]
+          }
+        ],
+        "tokens": [
+          {
+            "name": "phenomenon",
+            "type": "string",
+            "title": {
+              "en": "Phenomenon",
+              "fr": "Phénomène",
+              "nl": "Verschijnsel",
+              "de": "Phänomen"
+            },
+            "example": {
+              "en": "wind",
+              "fr": "vent",
+              "nl": "wind",
+              "de": "Wind"
+            }
+          },
+          {
+            "name": "level",
+            "type": "string",
+            "title": {
+              "en": "Level",
+              "fr": "Niveau",
+              "nl": "Niveau",
+              "de": "Stufe"
+            },
+            "example": {
+              "en": "yellow",
+              "fr": "jaune",
+              "nl": "geel",
+              "de": "gelb"
+            }
+          },
+          {
+            "name": "begin",
+            "type": "string",
+            "title": {
+              "en": "Start (date and time)",
+              "fr": "Début (date et heure)",
+              "nl": "Begin (datum en tijd)",
+              "de": "Beginn (Datum und Uhrzeit)"
+            },
+            "example": {
+              "en": "Sat 5 Dec, 14:00",
+              "fr": "sam. 5 déc., 14:00",
+              "nl": "za 5 dec, 14:00",
+              "de": "Sa., 5. Dez., 14:00"
+            }
+          },
+          {
+            "name": "end",
+            "type": "string",
+            "title": {
+              "en": "End (date and time)",
+              "fr": "Fin (date et heure)",
+              "nl": "Einde (datum en tijd)",
+              "de": "Ende (Datum und Uhrzeit)"
+            },
+            "example": {
+              "en": "Sat 5 Dec, 19:00",
+              "fr": "sam. 5 déc., 19:00",
+              "nl": "za 5 dec, 19:00",
+              "de": "Sa., 5. Dez., 19:00"
+            }
+          },
+          {
+            "name": "hours",
+            "type": "number",
+            "title": {
+              "en": "Hours before start",
+              "fr": "Heures avant le début",
+              "nl": "Uren tot begin",
+              "de": "Stunden bis Beginn"
+            },
+            "example": 2
+          },
+          {
+            "name": "peak",
+            "type": "number",
+            "title": {
+              "en": "Peak (km/h, mm/h or °C)",
+              "fr": "Pic (km/h, mm/h ou °C)",
+              "nl": "Piek (km/u, mm/u of °C)",
+              "de": "Spitze (km/h, mm/h oder °C)"
+            },
+            "example": 62
+          }
+        ]
+      },
+      {
+        "id": "gusts_above",
+        "title": {
+          "en": "Gusts exceed …",
+          "fr": "Les rafales dépassent …",
+          "nl": "Windstoten boven …",
+          "de": "Böen überschreiten …"
+        },
+        "titleFormatted": {
+          "en": "Gusts exceed [[speed]] km/h",
+          "fr": "Les rafales dépassent [[speed]] km/h",
+          "nl": "Windstoten boven [[speed]] km/u",
+          "de": "Böen überschreiten [[speed]] km/h"
+        },
+        "args": [
+          {
+            "type": "number",
+            "name": "speed",
+            "title": {
+              "en": "Speed (km/h)",
+              "fr": "Vitesse (km/h)",
+              "nl": "Snelheid (km/u)",
+              "de": "Geschwindigkeit (km/h)"
+            },
+            "min": 0,
+            "max": 250,
+            "step": 1,
+            "placeholder": {
+              "en": "60",
+              "fr": "60",
+              "nl": "60",
+              "de": "60"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "gusts",
+            "type": "number",
+            "title": {
+              "en": "Gusts (km/h)",
+              "fr": "Rafales (km/h)",
+              "nl": "Windstoten (km/u)",
+              "de": "Böen (km/h)"
+            },
+            "example": 72
+          }
+        ]
+      },
+      {
+        "id": "heatwave_ended",
+        "title": {
+          "en": "The heatwave ends",
+          "fr": "La canicule se termine",
+          "nl": "De hittegolf is voorbij",
+          "de": "Die Hitzewelle endet"
+        }
+      },
+      {
+        "id": "heatwave_started",
+        "title": {
+          "en": "A heatwave starts",
+          "fr": "Une canicule commence",
+          "nl": "Een hittegolf begint",
+          "de": "Eine Hitzewelle beginnt"
+        }
+      },
+      {
+        "id": "rain_started",
+        "title": {
+          "en": "It starts raining",
+          "fr": "Il commence à pleuvoir",
+          "nl": "Het begint te regenen",
+          "de": "Es beginnt zu regnen"
+        },
+        "tokens": [
+          {
+            "name": "rate",
+            "type": "number",
+            "title": {
+              "en": "Rain (mm/h)",
+              "fr": "Pluie (mm/h)",
+              "nl": "Regen (mm/u)",
+              "de": "Regen (mm/h)"
+            },
+            "example": 1.2
+          }
+        ]
+      },
+      {
+        "id": "rain_stopped",
+        "title": {
+          "en": "It stops raining",
+          "fr": "Il arrête de pleuvoir",
+          "nl": "Het stopt met regenen",
+          "de": "Es hört auf zu regnen"
+        },
+        "tokens": [
+          {
+            "name": "rate",
+            "type": "number",
+            "title": {
+              "en": "Rain (mm/h)",
+              "fr": "Pluie (mm/h)",
+              "nl": "Regen (mm/u)",
+              "de": "Regen (mm/h)"
+            },
+            "example": 0
+          }
+        ]
+      },
+      {
+        "id": "season_becomes",
+        "title": {
+          "en": "The season becomes …",
+          "fr": "La saison devient …",
+          "nl": "Het seizoen wordt …",
+          "de": "Die Jahreszeit wird …"
+        },
+        "titleFormatted": {
+          "en": "The season becomes [[season]]",
+          "fr": "La saison devient [[season]]",
+          "nl": "Het seizoen wordt [[season]]",
+          "de": "Die Jahreszeit wird [[season]]"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "season",
+            "title": {
+              "en": "Season",
+              "fr": "Saison",
+              "nl": "Seizoen",
+              "de": "Jahreszeit"
+            },
+            "values": [
+              {
+                "id": "winter",
+                "title": {
+                  "en": "winter",
+                  "fr": "l’hiver",
+                  "nl": "winter",
+                  "de": "Winter"
+                }
+              },
+              {
+                "id": "spring",
+                "title": {
+                  "en": "spring",
+                  "fr": "le printemps",
+                  "nl": "lente",
+                  "de": "Frühling"
+                }
+              },
+              {
+                "id": "summer",
+                "title": {
+                  "en": "summer",
+                  "fr": "l’été",
+                  "nl": "zomer",
+                  "de": "Sommer"
+                }
+              },
+              {
+                "id": "autumn",
+                "title": {
+                  "en": "autumn",
+                  "fr": "l’automne",
+                  "nl": "herfst",
+                  "de": "Herbst"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "season_changed",
+        "title": {
+          "en": "The season changed",
+          "fr": "La saison a changé",
+          "nl": "Het seizoen is veranderd",
+          "de": "Die Jahreszeit hat sich geändert"
+        },
+        "tokens": [
+          {
+            "name": "season",
+            "type": "string",
+            "title": {
+              "en": "Season (id)",
+              "fr": "Saison (code)",
+              "nl": "Seizoen (code)",
+              "de": "Jahreszeit (Code)"
+            },
+            "example": "summer"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "title": {
+              "en": "Season",
+              "fr": "Saison",
+              "nl": "Seizoen",
+              "de": "Jahreszeit"
+            },
+            "example": {
+              "en": "Summer",
+              "fr": "Été",
+              "nl": "Zomer",
+              "de": "Sommer"
+            }
+          },
+          {
+            "name": "previous",
+            "type": "string",
+            "title": {
+              "en": "Previous season",
+              "fr": "Saison précédente",
+              "nl": "Vorig seizoen",
+              "de": "Vorherige Jahreszeit"
+            },
+            "example": {
+              "en": "Spring",
+              "fr": "Printemps",
+              "nl": "Lente",
+              "de": "Frühling"
+            }
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "alert_active",
+        "title": {
+          "en": "A weather alert !{{is|is not}} in progress",
+          "fr": "Une alerte météo !{{est|n'est pas}} en cours",
+          "nl": "Een weerwaarschuwing !{{is|is niet}} actief",
+          "de": "Eine Wetterwarnung !{{ist|ist nicht}} aktiv"
+        },
+        "titleFormatted": {
+          "en": "An alert [[phenomenon]] ([[level]]) !{{is|is not}} in progress",
+          "fr": "Une alerte [[phenomenon]] ([[level]]) !{{est|n'est pas}} en cours",
+          "nl": "Een waarschuwing [[phenomenon]] ([[level]]) !{{is|is niet}} actief",
+          "de": "Eine Warnung [[phenomenon]] ([[level]]) !{{ist|ist nicht}} aktiv"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "phenomenon",
+            "title": {
+              "en": "Phenomenon",
+              "fr": "Phénomène",
+              "nl": "Verschijnsel",
+              "de": "Phänomen"
+            },
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "any",
+                  "fr": "toutes",
+                  "nl": "alle",
+                  "de": "alle"
+                }
+              },
+              {
+                "id": "wind",
+                "title": {
+                  "en": "wind",
+                  "fr": "vent",
+                  "nl": "wind",
+                  "de": "Wind"
+                }
+              },
+              {
+                "id": "rain",
+                "title": {
+                  "en": "heavy rain",
+                  "fr": "forte pluie",
+                  "nl": "zware regen",
+                  "de": "Starkregen"
+                }
+              },
+              {
+                "id": "storm",
+                "title": {
+                  "en": "thunderstorms",
+                  "fr": "orages",
+                  "nl": "onweer",
+                  "de": "Gewitter"
+                }
+              },
+              {
+                "id": "flood",
+                "title": {
+                  "en": "floods",
+                  "fr": "crues",
+                  "nl": "overstromingen",
+                  "de": "Hochwasser"
+                }
+              },
+              {
+                "id": "snow",
+                "title": {
+                  "en": "snow / ice",
+                  "fr": "neige / verglas",
+                  "nl": "sneeuw / ijzel",
+                  "de": "Schnee / Glätte"
+                }
+              },
+              {
+                "id": "heat",
+                "title": {
+                  "en": "heatwave",
+                  "fr": "canicule",
+                  "nl": "hittegolf",
+                  "de": "Hitzewelle"
+                }
+              },
+              {
+                "id": "cold",
+                "title": {
+                  "en": "extreme cold",
+                  "fr": "grand froid",
+                  "nl": "strenge kou",
+                  "de": "Strenge Kälte"
+                }
+              },
+              {
+                "id": "avalanche",
+                "title": {
+                  "en": "avalanches",
+                  "fr": "avalanches",
+                  "nl": "lawines",
+                  "de": "Lawinen"
+                }
+              },
+              {
+                "id": "waves",
+                "title": {
+                  "en": "waves / submersion",
+                  "fr": "vagues-submersion",
+                  "nl": "golven / overstroming",
+                  "de": "Wellen / Überflutung"
+                }
+              },
+              {
+                "id": "frost",
+                "title": {
+                  "en": "frost",
+                  "fr": "gel",
+                  "nl": "vorst",
+                  "de": "Frost"
+                }
+              }
+            ]
+          },
+          {
+            "type": "dropdown",
+            "name": "level",
+            "title": {
+              "en": "Minimum level",
+              "fr": "Niveau minimum",
+              "nl": "Minimaal niveau",
+              "de": "Mindeststufe"
+            },
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "any (incl. local forecast)",
+                  "fr": "toutes (prévisions locales comprises)",
+                  "nl": "alle (incl. lokale voorspelling)",
+                  "de": "alle (inkl. lokale Vorhersage)"
+                }
+              },
+              {
+                "id": "yellow",
+                "title": {
+                  "en": "yellow vigilance",
+                  "fr": "vigilance jaune",
+                  "nl": "code geel",
+                  "de": "Warnstufe Gelb"
+                }
+              },
+              {
+                "id": "orange",
+                "title": {
+                  "en": "orange vigilance",
+                  "fr": "vigilance orange",
+                  "nl": "code oranje",
+                  "de": "Warnstufe Orange"
+                }
+              },
+              {
+                "id": "red",
+                "title": {
+                  "en": "red vigilance",
+                  "fr": "vigilance rouge",
+                  "nl": "code rood",
+                  "de": "Warnstufe Rot"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "alert_expected",
+        "title": {
+          "en": "A weather alert !{{is|is not}} expected within …",
+          "fr": "Une alerte météo !{{est|n'est pas}} prévue dans les …",
+          "nl": "Een weerwaarschuwing !{{wordt|wordt niet}} verwacht binnen …",
+          "de": "Eine Wetterwarnung !{{wird|wird nicht}} erwartet innerhalb …"
+        },
+        "titleFormatted": {
+          "en": "An alert [[phenomenon]] ([[level]]) !{{is|is not}} expected within [[hours]] h",
+          "fr": "Une alerte [[phenomenon]] ([[level]]) !{{est|n'est pas}} prévue dans les [[hours]] h",
+          "nl": "Een waarschuwing [[phenomenon]] ([[level]]) !{{wordt|wordt niet}} verwacht binnen [[hours]] u",
+          "de": "Eine Warnung [[phenomenon]] ([[level]]) !{{wird|wird nicht}} erwartet innerhalb [[hours]] Std."
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "phenomenon",
+            "title": {
+              "en": "Phenomenon",
+              "fr": "Phénomène",
+              "nl": "Verschijnsel",
+              "de": "Phänomen"
+            },
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "any",
+                  "fr": "toutes",
+                  "nl": "alle",
+                  "de": "alle"
+                }
+              },
+              {
+                "id": "wind",
+                "title": {
+                  "en": "wind",
+                  "fr": "vent",
+                  "nl": "wind",
+                  "de": "Wind"
+                }
+              },
+              {
+                "id": "rain",
+                "title": {
+                  "en": "heavy rain",
+                  "fr": "forte pluie",
+                  "nl": "zware regen",
+                  "de": "Starkregen"
+                }
+              },
+              {
+                "id": "storm",
+                "title": {
+                  "en": "thunderstorms",
+                  "fr": "orages",
+                  "nl": "onweer",
+                  "de": "Gewitter"
+                }
+              },
+              {
+                "id": "flood",
+                "title": {
+                  "en": "floods",
+                  "fr": "crues",
+                  "nl": "overstromingen",
+                  "de": "Hochwasser"
+                }
+              },
+              {
+                "id": "snow",
+                "title": {
+                  "en": "snow / ice",
+                  "fr": "neige / verglas",
+                  "nl": "sneeuw / ijzel",
+                  "de": "Schnee / Glätte"
+                }
+              },
+              {
+                "id": "heat",
+                "title": {
+                  "en": "heatwave",
+                  "fr": "canicule",
+                  "nl": "hittegolf",
+                  "de": "Hitzewelle"
+                }
+              },
+              {
+                "id": "cold",
+                "title": {
+                  "en": "extreme cold",
+                  "fr": "grand froid",
+                  "nl": "strenge kou",
+                  "de": "Strenge Kälte"
+                }
+              },
+              {
+                "id": "avalanche",
+                "title": {
+                  "en": "avalanches",
+                  "fr": "avalanches",
+                  "nl": "lawines",
+                  "de": "Lawinen"
+                }
+              },
+              {
+                "id": "waves",
+                "title": {
+                  "en": "waves / submersion",
+                  "fr": "vagues-submersion",
+                  "nl": "golven / overstroming",
+                  "de": "Wellen / Überflutung"
+                }
+              },
+              {
+                "id": "frost",
+                "title": {
+                  "en": "frost",
+                  "fr": "gel",
+                  "nl": "vorst",
+                  "de": "Frost"
+                }
+              }
+            ]
+          },
+          {
+            "type": "dropdown",
+            "name": "level",
+            "title": {
+              "en": "Minimum level",
+              "fr": "Niveau minimum",
+              "nl": "Minimaal niveau",
+              "de": "Mindeststufe"
+            },
+            "values": [
+              {
+                "id": "any",
+                "title": {
+                  "en": "any (incl. local forecast)",
+                  "fr": "toutes (prévisions locales comprises)",
+                  "nl": "alle (incl. lokale voorspelling)",
+                  "de": "alle (inkl. lokale Vorhersage)"
+                }
+              },
+              {
+                "id": "yellow",
+                "title": {
+                  "en": "yellow vigilance",
+                  "fr": "vigilance jaune",
+                  "nl": "code geel",
+                  "de": "Warnstufe Gelb"
+                }
+              },
+              {
+                "id": "orange",
+                "title": {
+                  "en": "orange vigilance",
+                  "fr": "vigilance orange",
+                  "nl": "code oranje",
+                  "de": "Warnstufe Orange"
+                }
+              },
+              {
+                "id": "red",
+                "title": {
+                  "en": "red vigilance",
+                  "fr": "vigilance rouge",
+                  "nl": "code rood",
+                  "de": "Warnstufe Rot"
+                }
+              }
+            ]
+          },
+          {
+            "type": "number",
+            "name": "hours",
+            "title": {
+              "en": "Hours",
+              "fr": "Heures",
+              "nl": "Uren",
+              "de": "Stunden"
+            },
+            "min": 0,
+            "max": 48,
+            "step": 0.5,
+            "placeholder": {
+              "en": "2",
+              "fr": "2",
+              "nl": "2",
+              "de": "2"
+            }
+          }
+        ]
+      },
+      {
+        "id": "is_auto",
+        "title": {
+          "en": "The season !{{is|is not}} automatic",
+          "fr": "La saison !{{est|n'est pas}} automatique",
+          "nl": "Het seizoen !{{is|is niet}} automatisch",
+          "de": "Die Jahreszeit !{{ist|ist nicht}} automatisch"
+        }
+      },
+      {
+        "id": "is_heatwave",
+        "title": {
+          "en": "A heatwave !{{is|is not}} in progress",
+          "fr": "Une canicule !{{est|n'est pas}} en cours",
+          "nl": "Er !{{is|is geen}} hittegolf bezig",
+          "de": "Eine Hitzewelle !{{ist|ist nicht}} im Gange"
+        }
+      },
+      {
+        "id": "is_raining",
+        "title": {
+          "en": "It !{{is|is not}} raining",
+          "fr": "Il !{{pleut|ne pleut pas}}",
+          "nl": "Het !{{regent|regent niet}}",
+          "de": "Es !{{regnet|regnet nicht}}"
+        }
+      },
+      {
+        "id": "rain_expected",
+        "title": {
+          "en": "Rain !{{is|is not}} expected within …",
+          "fr": "De la pluie !{{est|n'est pas}} prévue dans les …",
+          "nl": "Regen !{{wordt|wordt niet}} verwacht binnen …",
+          "de": "Regen !{{wird|wird nicht}} erwartet innerhalb …"
+        },
+        "titleFormatted": {
+          "en": "Rain !{{is|is not}} expected within [[hours]] h",
+          "fr": "De la pluie !{{est|n'est pas}} prévue dans les [[hours]] h",
+          "nl": "Regen !{{wordt|wordt niet}} verwacht binnen [[hours]] u",
+          "de": "Regen !{{wird|wird nicht}} erwartet innerhalb [[hours]] Std."
+        },
+        "args": [
+          {
+            "type": "number",
+            "name": "hours",
+            "title": {
+              "en": "Hours",
+              "fr": "Heures",
+              "nl": "Uren",
+              "de": "Stunden"
+            },
+            "min": 1,
+            "max": 24,
+            "step": 1,
+            "placeholder": {
+              "en": "2",
+              "fr": "2",
+              "nl": "2",
+              "de": "2"
+            }
+          }
+        ]
+      },
+      {
+        "id": "season_is",
+        "title": {
+          "en": "The season !{{is|is not}} …",
+          "fr": "La saison !{{est|n'est pas}} …",
+          "nl": "Het seizoen !{{is|is niet}} …",
+          "de": "Die Jahreszeit !{{ist|ist nicht}} …"
+        },
+        "titleFormatted": {
+          "en": "The season !{{is|is not}} [[season]]",
+          "fr": "La saison !{{est|n'est pas}} [[season]]",
+          "nl": "Het seizoen !{{is|is niet}} [[season]]",
+          "de": "Die Jahreszeit !{{ist|ist nicht}} [[season]]"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "season",
+            "title": {
+              "en": "Season",
+              "fr": "Saison",
+              "nl": "Seizoen",
+              "de": "Jahreszeit"
+            },
+            "values": [
+              {
+                "id": "winter",
+                "title": {
+                  "en": "winter",
+                  "fr": "l’hiver",
+                  "nl": "winter",
+                  "de": "Winter"
+                }
+              },
+              {
+                "id": "spring",
+                "title": {
+                  "en": "spring",
+                  "fr": "le printemps",
+                  "nl": "lente",
+                  "de": "Frühling"
+                }
+              },
+              {
+                "id": "summer",
+                "title": {
+                  "en": "summer",
+                  "fr": "l’été",
+                  "nl": "zomer",
+                  "de": "Sommer"
+                }
+              },
+              {
+                "id": "autumn",
+                "title": {
+                  "en": "autumn",
+                  "fr": "l’automne",
+                  "nl": "herfst",
+                  "de": "Herbst"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "weather_is",
+        "title": {
+          "en": "The weather !{{is|is not}} …",
+          "fr": "Le temps !{{est|n'est pas}} …",
+          "nl": "Het weer !{{is|is niet}} …",
+          "de": "Das Wetter !{{ist|ist nicht}} …"
+        },
+        "titleFormatted": {
+          "en": "The weather !{{is|is not}} [[condition]]",
+          "fr": "Le temps !{{est|n'est pas}} : [[condition]]",
+          "nl": "Het weer !{{is|is niet}} [[condition]]",
+          "de": "Das Wetter !{{ist|ist nicht}} [[condition]]"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "condition",
+            "title": {
+              "en": "Weather",
+              "fr": "Temps",
+              "nl": "Weer",
+              "de": "Wetter"
+            },
+            "values": [
+              {
+                "id": "clear",
+                "title": {
+                  "en": "Clear",
+                  "fr": "Ensoleillé",
+                  "nl": "Helder",
+                  "de": "Klar"
+                }
+              },
+              {
+                "id": "partly_cloudy",
+                "title": {
+                  "en": "Partly cloudy",
+                  "fr": "Éclaircies",
+                  "nl": "Half bewolkt",
+                  "de": "Teilweise bewölkt"
+                }
+              },
+              {
+                "id": "cloudy",
+                "title": {
+                  "en": "Cloudy",
+                  "fr": "Couvert",
+                  "nl": "Bewolkt",
+                  "de": "Bewölkt"
+                }
+              },
+              {
+                "id": "fog",
+                "title": {
+                  "en": "Fog",
+                  "fr": "Brouillard",
+                  "nl": "Mist",
+                  "de": "Nebel"
+                }
+              },
+              {
+                "id": "drizzle",
+                "title": {
+                  "en": "Drizzle",
+                  "fr": "Bruine",
+                  "nl": "Motregen",
+                  "de": "Nieselregen"
+                }
+              },
+              {
+                "id": "rain",
+                "title": {
+                  "en": "Rain",
+                  "fr": "Pluie",
+                  "nl": "Regen",
+                  "de": "Regen"
+                }
+              },
+              {
+                "id": "showers",
+                "title": {
+                  "en": "Showers",
+                  "fr": "Averses",
+                  "nl": "Buien",
+                  "de": "Schauer"
+                }
+              },
+              {
+                "id": "snow",
+                "title": {
+                  "en": "Snow",
+                  "fr": "Neige",
+                  "nl": "Sneeuw",
+                  "de": "Schnee"
+                }
+              },
+              {
+                "id": "thunderstorm",
+                "title": {
+                  "en": "Thunderstorm",
+                  "fr": "Orage",
+                  "nl": "Onweer",
+                  "de": "Gewitter"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "wind_above",
+        "title": {
+          "en": "Wind !{{is|is not}} above …",
+          "fr": "Le vent !{{dépasse|ne dépasse pas}} …",
+          "nl": "Wind !{{is|is niet}} boven …",
+          "de": "Wind !{{ist|ist nicht}} über …"
+        },
+        "titleFormatted": {
+          "en": "[[kind]] !{{is|is not}} above [[speed]] km/h",
+          "fr": "[[kind]] !{{dépasse|ne dépasse pas}} [[speed]] km/h",
+          "nl": "[[kind]] !{{is|is niet}} boven [[speed]] km/u",
+          "de": "[[kind]] !{{ist|ist nicht}} über [[speed]] km/h"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "kind",
+            "title": {
+              "en": "Wind",
+              "fr": "Vent",
+              "nl": "Wind",
+              "de": "Wind"
+            },
+            "values": [
+              {
+                "id": "gusts",
+                "title": {
+                  "en": "Gusts",
+                  "fr": "Les rafales",
+                  "nl": "Windstoten",
+                  "de": "Böen"
+                }
+              },
+              {
+                "id": "mean",
+                "title": {
+                  "en": "Average wind",
+                  "fr": "Le vent moyen",
+                  "nl": "Gemiddelde wind",
+                  "de": "Mittlerer Wind"
+                }
+              }
+            ]
+          },
+          {
+            "type": "number",
+            "name": "speed",
+            "title": {
+              "en": "Speed (km/h)",
+              "fr": "Vitesse (km/h)",
+              "nl": "Snelheid (km/u)",
+              "de": "Geschwindigkeit (km/h)"
+            },
+            "min": 0,
+            "max": 250,
+            "step": 1,
+            "placeholder": {
+              "en": "60",
+              "fr": "60",
+              "nl": "60",
+              "de": "60"
+            }
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "set_auto",
+        "title": {
+          "en": "Switch back to the automatic season",
+          "fr": "Revenir à la saison automatique",
+          "nl": "Terug naar automatisch seizoen",
+          "de": "Zur automatischen Jahreszeit zurückkehren"
+        }
+      },
+      {
+        "id": "set_heatwave",
+        "title": {
+          "en": "Heatwave …",
+          "fr": "Canicule …",
+          "nl": "Hittegolf …",
+          "de": "Hitzewelle …"
+        },
+        "titleFormatted": {
+          "en": "Heatwave: [[value]]",
+          "fr": "Canicule : [[value]]",
+          "nl": "Hittegolf: [[value]]",
+          "de": "Hitzewelle: [[value]]"
+        },
+        "hint": {
+          "en": "Forcing a heatwave on is only possible in summer.",
+          "fr": "Forcer la canicule n’est possible qu’en été.",
+          "nl": "Een hittegolf forceren kan alleen in de zomer.",
+          "de": "Eine Hitzewelle erzwingen geht nur im Sommer."
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "value",
+            "title": {
+              "en": "Heatwave",
+              "fr": "Canicule",
+              "nl": "Hittegolf",
+              "de": "Hitzewelle"
+            },
+            "values": [
+              {
+                "id": "on",
+                "title": {
+                  "en": "force on",
+                  "fr": "forcer en marche",
+                  "nl": "aan forceren",
+                  "de": "erzwingen"
+                }
+              },
+              {
+                "id": "off",
+                "title": {
+                  "en": "force off",
+                  "fr": "forcer à l’arrêt",
+                  "nl": "uit forceren",
+                  "de": "aus erzwingen"
+                }
+              },
+              {
+                "id": "auto",
+                "title": {
+                  "en": "automatic",
+                  "fr": "automatique",
+                  "nl": "automatisch",
+                  "de": "automatisch"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "set_season",
+        "title": {
+          "en": "Force the season …",
+          "fr": "Imposer la saison …",
+          "nl": "Seizoen vastzetten op …",
+          "de": "Jahreszeit festlegen …"
+        },
+        "titleFormatted": {
+          "en": "Force the season to [[season]]",
+          "fr": "Imposer la saison : [[season]]",
+          "nl": "Seizoen vastzetten op [[season]]",
+          "de": "Jahreszeit festlegen auf [[season]]"
+        },
+        "hint": {
+          "en": "Stays until you switch back to the automatic season.",
+          "fr": "Reste imposée jusqu’au retour en saison automatique.",
+          "nl": "Blijft tot je terugschakelt naar automatisch.",
+          "de": "Bleibt bis zur Rückkehr zur automatischen Jahreszeit."
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "season",
+            "title": {
+              "en": "Season",
+              "fr": "Saison",
+              "nl": "Seizoen",
+              "de": "Jahreszeit"
+            },
+            "values": [
+              {
+                "id": "winter",
+                "title": {
+                  "en": "winter",
+                  "fr": "l’hiver",
+                  "nl": "winter",
+                  "de": "Winter"
+                }
+              },
+              {
+                "id": "spring",
+                "title": {
+                  "en": "spring",
+                  "fr": "le printemps",
+                  "nl": "lente",
+                  "de": "Frühling"
+                }
+              },
+              {
+                "id": "summer",
+                "title": {
+                  "en": "summer",
+                  "fr": "l’été",
+                  "nl": "zomer",
+                  "de": "Sommer"
+                }
+              },
+              {
+                "id": "autumn",
+                "title": {
+                  "en": "autumn",
+                  "fr": "l’automne",
+                  "nl": "herfst",
+                  "de": "Herbst"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

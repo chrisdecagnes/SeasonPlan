@@ -1,0 +1,52 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Météo-France vigilance",
+    "fr": "Vigilance Météo-France",
+    "nl": "Météo-France-waarschuwing",
+    "de": "Météo-France-Warnstufe"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": false,
+  "icon": "/assets/alert.svg",
+  "values": [
+    {
+      "id": "green",
+      "title": {
+        "en": "Green",
+        "fr": "Verte",
+        "nl": "Groen",
+        "de": "Grün"
+      }
+    },
+    {
+      "id": "yellow",
+      "title": {
+        "en": "Yellow",
+        "fr": "Jaune",
+        "nl": "Geel",
+        "de": "Gelb"
+      }
+    },
+    {
+      "id": "orange",
+      "title": {
+        "en": "Orange",
+        "fr": "Orange",
+        "nl": "Oranje",
+        "de": "Orange"
+      }
+    },
+    {
+      "id": "red",
+      "title": {
+        "en": "Red",
+        "fr": "Rouge",
+        "nl": "Rood",
+        "de": "Rot"
+      }
+    }
+  ]
+}

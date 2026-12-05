@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Rain in the next 2 h",
+    "fr": "Pluie dans les 2 h",
+    "nl": "Regen komende 2 u",
+    "de": "Regen nächste 2 Std."
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "units": "mm",
+  "decimals": 1,
+  "insights": false,
+  "icon": "/assets/rain.svg"
+}

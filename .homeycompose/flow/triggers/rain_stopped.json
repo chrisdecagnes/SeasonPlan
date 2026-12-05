@@ -1,0 +1,21 @@
+{
+  "title": {
+    "en": "It stops raining",
+    "fr": "Il arrête de pleuvoir",
+    "nl": "Het stopt met regenen",
+    "de": "Es hört auf zu regnen"
+  },
+  "tokens": [
+    {
+      "name": "rate",
+      "type": "number",
+      "title": {
+        "en": "Rain (mm/h)",
+        "fr": "Pluie (mm/h)",
+        "nl": "Regen (mm/u)",
+        "de": "Regen (mm/h)"
+      },
+      "example": 0
+    }
+  ]
+}

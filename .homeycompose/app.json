@@ -1,0 +1,146 @@
+{
+  "id": "fr.cpistre.seasonplan",
+  "version": "1.0.0",
+  "compatibility": ">=12.3.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "SeasonPlan",
+    "fr": "SeasonPlan",
+    "nl": "SeasonPlan",
+    "de": "SeasonPlan"
+  },
+  "description": {
+    "en": "The real season at home, heatwaves, rain, wind and dated weather alerts (Météo-France), for your schedules and Flows",
+    "fr": "La vraie saison à la maison, la canicule, la pluie, le vent et les alertes météo datées (Météo-France), pour vos programmes et vos Flows",
+    "nl": "Het echte seizoen thuis, hittegolven, regen, wind en weerwaarschuwingen met datum (Météo-France), voor je schema's en Flows",
+    "de": "Die echte Jahreszeit, Hitzewellen, Regen, Wind und datierte Wetterwarnungen (Météo-France), für Ihre Zeitpläne und Flows"
+  },
+  "category": [
+    "climate"
+  ],
+  "tags": {
+    "en": [
+      "season",
+      "winter",
+      "summer",
+      "heatwave",
+      "heating",
+      "air conditioning",
+      "schedule",
+      "weather",
+      "rain",
+      "wind",
+      "alerts"
+    ],
+    "fr": [
+      "saison",
+      "hiver",
+      "été",
+      "canicule",
+      "chauffage",
+      "climatisation",
+      "programmation",
+      "météo",
+      "pluie",
+      "vent",
+      "vigilance"
+    ],
+    "nl": [
+      "seizoen",
+      "winter",
+      "zomer",
+      "hittegolf",
+      "verwarming",
+      "airco",
+      "schema",
+      "weer",
+      "regen",
+      "wind",
+      "waarschuwingen"
+    ],
+    "de": [
+      "Jahreszeit",
+      "Winter",
+      "Sommer",
+      "Hitzewelle",
+      "Heizung",
+      "Klimaanlage",
+      "Zeitplan",
+      "Wetter",
+      "Regen",
+      "Wind",
+      "Unwetterwarnung"
+    ]
+  },
+  "permissions": [
+    "homey:manager:api",
+    "homey:manager:geolocation"
+  ],
+  "brandColor": "#2F9E44",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Christophe Pistre"
+  },
+  "source": "https://github.com/chrisdecagnes/SeasonPlan",
+  "bugs": {
+    "url": "https://github.com/chrisdecagnes/SeasonPlan/issues"
+  },
+  "support": "https://github.com/chrisdecagnes/SeasonPlan/issues",
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "getSensors": {
+      "method": "GET",
+      "path": "/sensors"
+    },
+    "putConfig": {
+      "method": "PUT",
+      "path": "/config"
+    },
+    "setSeason": {
+      "method": "POST",
+      "path": "/season"
+    },
+    "setHeatwave": {
+      "method": "POST",
+      "path": "/heatwave"
+    },
+    "getBackup": {
+      "method": "GET",
+      "path": "/backup"
+    },
+    "putBackup": {
+      "method": "PUT",
+      "path": "/backup"
+    },
+    "getWeather": {
+      "method": "GET",
+      "path": "/weather"
+    },
+    "putLocation": {
+      "method": "PUT",
+      "path": "/weather/location"
+    },
+    "getAlerts": {
+      "method": "GET",
+      "path": "/alerts"
+    },
+    "putAlertsConfig": {
+      "method": "PUT",
+      "path": "/alerts/config"
+    },
+    "putKey": {
+      "method": "PUT",
+      "path": "/alerts/key"
+    }
+  }
+}

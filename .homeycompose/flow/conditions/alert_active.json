@@ -1,0 +1,175 @@
+{
+  "title": {
+    "en": "A weather alert !{{is|is not}} in progress",
+    "fr": "Une alerte météo !{{est|n'est pas}} en cours",
+    "nl": "Een weerwaarschuwing !{{is|is niet}} actief",
+    "de": "Eine Wetterwarnung !{{ist|ist nicht}} aktiv"
+  },
+  "titleFormatted": {
+    "en": "An alert [[phenomenon]] ([[level]]) !{{is|is not}} in progress",
+    "fr": "Une alerte [[phenomenon]] ([[level]]) !{{est|n'est pas}} en cours",
+    "nl": "Een waarschuwing [[phenomenon]] ([[level]]) !{{is|is niet}} actief",
+    "de": "Eine Warnung [[phenomenon]] ([[level]]) !{{ist|ist nicht}} aktiv"
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "phenomenon",
+      "title": {
+        "en": "Phenomenon",
+        "fr": "Phénomène",
+        "nl": "Verschijnsel",
+        "de": "Phänomen"
+      },
+      "values": [
+        {
+          "id": "any",
+          "title": {
+            "en": "any",
+            "fr": "toutes",
+            "nl": "alle",
+            "de": "alle"
+          }
+        },
+        {
+          "id": "wind",
+          "title": {
+            "en": "wind",
+            "fr": "vent",
+            "nl": "wind",
+            "de": "Wind"
+          }
+        },
+        {
+          "id": "rain",
+          "title": {
+            "en": "heavy rain",
+            "fr": "forte pluie",
+            "nl": "zware regen",
+            "de": "Starkregen"
+          }
+        },
+        {
+          "id": "storm",
+          "title": {
+            "en": "thunderstorms",
+            "fr": "orages",
+            "nl": "onweer",
+            "de": "Gewitter"
+          }
+        },
+        {
+          "id": "flood",
+          "title": {
+            "en": "floods",
+            "fr": "crues",
+            "nl": "overstromingen",
+            "de": "Hochwasser"
+          }
+        },
+        {
+          "id": "snow",
+          "title": {
+            "en": "snow / ice",
+            "fr": "neige / verglas",
+            "nl": "sneeuw / ijzel",
+            "de": "Schnee / Glätte"
+          }
+        },
+        {
+          "id": "heat",
+          "title": {
+            "en": "heatwave",
+            "fr": "canicule",
+            "nl": "hittegolf",
+            "de": "Hitzewelle"
+          }
+        },
+        {
+          "id": "cold",
+          "title": {
+            "en": "extreme cold",
+            "fr": "grand froid",
+            "nl": "strenge kou",
+            "de": "Strenge Kälte"
+          }
+        },
+        {
+          "id": "avalanche",
+          "title": {
+            "en": "avalanches",
+            "fr": "avalanches",
+            "nl": "lawines",
+            "de": "Lawinen"
+          }
+        },
+        {
+          "id": "waves",
+          "title": {
+            "en": "waves / submersion",
+            "fr": "vagues-submersion",
+            "nl": "golven / overstroming",
+            "de": "Wellen / Überflutung"
+          }
+        },
+        {
+          "id": "frost",
+          "title": {
+            "en": "frost",
+            "fr": "gel",
+            "nl": "vorst",
+            "de": "Frost"
+          }
+        }
+      ]
+    },
+    {
+      "type": "dropdown",
+      "name": "level",
+      "title": {
+        "en": "Minimum level",
+        "fr": "Niveau minimum",
+        "nl": "Minimaal niveau",
+        "de": "Mindeststufe"
+      },
+      "values": [
+        {
+          "id": "any",
+          "title": {
+            "en": "any (incl. local forecast)",
+            "fr": "toutes (prévisions locales comprises)",
+            "nl": "alle (incl. lokale voorspelling)",
+            "de": "alle (inkl. lokale Vorhersage)"
+          }
+        },
+        {
+          "id": "yellow",
+          "title": {
+            "en": "yellow vigilance",
+            "fr": "vigilance jaune",
+            "nl": "code geel",
+            "de": "Warnstufe Gelb"
+          }
+        },
+        {
+          "id": "orange",
+          "title": {
+            "en": "orange vigilance",
+            "fr": "vigilance orange",
+            "nl": "code oranje",
+            "de": "Warnstufe Orange"
+          }
+        },
+        {
+          "id": "red",
+          "title": {
+            "en": "red vigilance",
+            "fr": "vigilance rouge",
+            "nl": "code rood",
+            "de": "Warnstufe Rot"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "title": {
+    "en": "Wind !{{is|is not}} above …",
+    "fr": "Le vent !{{dépasse|ne dépasse pas}} …",
+    "nl": "Wind !{{is|is niet}} boven …",
+    "de": "Wind !{{ist|ist nicht}} über …"
+  },
+  "titleFormatted": {
+    "en": "[[kind]] !{{is|is not}} above [[speed]] km/h",
+    "fr": "[[kind]] !{{dépasse|ne dépasse pas}} [[speed]] km/h",
+    "nl": "[[kind]] !{{is|is niet}} boven [[speed]] km/u",
+    "de": "[[kind]] !{{ist|ist nicht}} über [[speed]] km/h"
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "kind",
+      "title": {
+        "en": "Wind",
+        "fr": "Vent",
+        "nl": "Wind",
+        "de": "Wind"
+      },
+      "values": [
+        {
+          "id": "gusts",
+          "title": {
+            "en": "Gusts",
+            "fr": "Les rafales",
+            "nl": "Windstoten",
+            "de": "Böen"
+          }
+        },
+        {
+          "id": "mean",
+          "title": {
+            "en": "Average wind",
+            "fr": "Le vent moyen",
+            "nl": "Gemiddelde wind",
+            "de": "Mittlerer Wind"
+          }
+        }
+      ]
+    },
+    {
+      "type": "number",
+      "name": "speed",
+      "title": {
+        "en": "Speed (km/h)",
+        "fr": "Vitesse (km/h)",
+        "nl": "Snelheid (km/u)",
+        "de": "Geschwindigkeit (km/h)"
+      },
+      "min": 0,
+      "max": 250,
+      "step": 1,
+      "placeholder": {
+        "en": "60",
+        "fr": "60",
+        "nl": "60",
+        "de": "60"
+      }
+    }
+  ]
+}

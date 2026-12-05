@@ -1,0 +1,14 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Automatic season",
+    "fr": "Saison automatique",
+    "nl": "Automatisch seizoen",
+    "de": "Automatische Jahreszeit"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle",
+  "insights": false,
+  "icon": "/assets/auto.svg"
+}

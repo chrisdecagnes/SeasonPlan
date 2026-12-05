@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Rain now",
+    "fr": "Pluie en ce moment",
+    "nl": "Regen nu",
+    "de": "Regen jetzt"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "units": "mm/h",
+  "decimals": 1,
+  "insights": true,
+  "icon": "/assets/rain.svg"
+}

@@ -1,0 +1,60 @@
+{
+  "name": {
+    "en": "Weather",
+    "fr": "Météo",
+    "nl": "Weer",
+    "de": "Wetter"
+  },
+  "class": "sensor",
+  "capabilities": [
+    "seasonplan_condition",
+    "seasonplan_next_alert",
+    "seasonplan_vigilance",
+    "seasonplan_alert",
+    "seasonplan_weather_temp",
+    "seasonplan_humidity",
+    "seasonplan_raining",
+    "seasonplan_rain_rate",
+    "seasonplan_rain_next",
+    "seasonplan_rain_today",
+    "measure_wind_strength",
+    "measure_gust_strength",
+    "measure_wind_angle"
+  ],
+  "capabilitiesOptions": {
+    "measure_wind_strength": {
+      "units": {
+        "en": "km/h"
+      }
+    },
+    "measure_gust_strength": {
+      "units": {
+        "en": "km/h"
+      }
+    }
+  },
+  "platforms": [
+    "local"
+  ],
+  "connectivity": [
+    "cloud"
+  ],
+  "images": {
+    "small": "{{driverAssetsPath}}/images/small.png",
+    "large": "{{driverAssetsPath}}/images/large.png",
+    "xlarge": "{{driverAssetsPath}}/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "list_devices",
+      "template": "list_devices",
+      "navigation": {
+        "next": "add_devices"
+      }
+    },
+    {
+      "id": "add_devices",
+      "template": "add_devices"
+    }
+  ]
+}

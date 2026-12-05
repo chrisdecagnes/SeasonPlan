@@ -1,0 +1,48 @@
+{
+  "title": {
+    "en": "Gusts exceed …",
+    "fr": "Les rafales dépassent …",
+    "nl": "Windstoten boven …",
+    "de": "Böen überschreiten …"
+  },
+  "titleFormatted": {
+    "en": "Gusts exceed [[speed]] km/h",
+    "fr": "Les rafales dépassent [[speed]] km/h",
+    "nl": "Windstoten boven [[speed]] km/u",
+    "de": "Böen überschreiten [[speed]] km/h"
+  },
+  "args": [
+    {
+      "type": "number",
+      "name": "speed",
+      "title": {
+        "en": "Speed (km/h)",
+        "fr": "Vitesse (km/h)",
+        "nl": "Snelheid (km/u)",
+        "de": "Geschwindigkeit (km/h)"
+      },
+      "min": 0,
+      "max": 250,
+      "step": 1,
+      "placeholder": {
+        "en": "60",
+        "fr": "60",
+        "nl": "60",
+        "de": "60"
+      }
+    }
+  ],
+  "tokens": [
+    {
+      "name": "gusts",
+      "type": "number",
+      "title": {
+        "en": "Gusts (km/h)",
+        "fr": "Rafales (km/h)",
+        "nl": "Windstoten (km/u)",
+        "de": "Böen (km/h)"
+      },
+      "example": 72
+    }
+  ]
+}

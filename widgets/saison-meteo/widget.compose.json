@@ -1,0 +1,51 @@
+{
+  "name": {
+    "en": "Season and weather",
+    "fr": "Saison et météo",
+    "nl": "Seizoen en weer",
+    "de": "Jahreszeit und Wetter"
+  },
+  "height": 220,
+  "transparent": false,
+  "settings": [
+    {
+      "id": "show_weather",
+      "type": "checkbox",
+      "value": true,
+      "title": {
+        "en": "Show the weather",
+        "fr": "Afficher la météo",
+        "nl": "Weer tonen",
+        "de": "Wetter anzeigen"
+      }
+    },
+    {
+      "id": "show_chart",
+      "type": "checkbox",
+      "value": true,
+      "title": {
+        "en": "Show rain and gusts for the next 24 h",
+        "fr": "Afficher pluie et rafales des 24 h",
+        "nl": "Regen en windstoten komende 24 u tonen",
+        "de": "Regen und Böen der nächsten 24 Std. anzeigen"
+      }
+    },
+    {
+      "id": "show_alerts",
+      "type": "checkbox",
+      "value": true,
+      "title": {
+        "en": "Show weather alerts",
+        "fr": "Afficher les alertes météo",
+        "nl": "Weerwaarschuwingen tonen",
+        "de": "Wetterwarnungen anzeigen"
+      }
+    }
+  ],
+  "api": {
+    "getState": {
+      "method": "GET",
+      "path": "/state"
+    }
+  }
+}

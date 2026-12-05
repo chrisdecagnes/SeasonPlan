@@ -1,0 +1,26 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Raining",
+    "fr": "Il pleut",
+    "nl": "Het regent",
+    "de": "Es regnet"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "icon": "/assets/rain.svg",
+  "insightsTitleTrue": {
+    "en": "Rain started",
+    "fr": "Début de pluie",
+    "nl": "Regen begonnen",
+    "de": "Regen begonnen"
+  },
+  "insightsTitleFalse": {
+    "en": "Rain stopped",
+    "fr": "Fin de pluie",
+    "nl": "Regen gestopt",
+    "de": "Regen aufgehört"
+  }
+}

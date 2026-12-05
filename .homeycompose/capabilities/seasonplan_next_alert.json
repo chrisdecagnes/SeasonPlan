@@ -1,0 +1,14 @@
+{
+  "type": "string",
+  "title": {
+    "en": "Next alert",
+    "fr": "Prochaine alerte",
+    "nl": "Volgende waarschuwing",
+    "de": "Nächste Warnung"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": false,
+  "icon": "/assets/alert.svg"
+}

@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Outdoor humidity",
+    "fr": "Humidité extérieure",
+    "nl": "Luchtvochtigheid buiten",
+    "de": "Luftfeuchte außen"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "units": "%",
+  "decimals": 0,
+  "insights": true,
+  "icon": "/assets/humidity.svg"
+}

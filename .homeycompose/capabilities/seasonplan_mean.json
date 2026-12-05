@@ -1,0 +1,16 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Average outdoor temperature",
+    "fr": "Température extérieure moyenne",
+    "nl": "Gemiddelde buitentemperatuur",
+    "de": "Durchschnittliche Außentemperatur"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "units": "°C",
+  "decimals": 1,
+  "insights": true,
+  "icon": "/assets/mean.svg"
+}

@@ -1,0 +1,32 @@
+{
+  "1.0.0": {
+    "en": "First public version: real season (automatic or fixed), heatwave, local weather (Météo-France forecasts), dated weather alerts (official Météo-France warnings and forecast-based alerts), \"Season and weather\" widget, Flow cards, in French, English, Dutch and German.",
+    "fr": "Première version publique : saison réelle (automatique ou imposée), canicule, météo locale (prévisions Météo-France), alertes météo datées (vigilance Météo-France et alertes sur prévisions), widget « Saison et météo », cartes Flow, en français, anglais, néerlandais et allemand.",
+    "nl": "Eerste openbare versie: echt seizoen (automatisch of vast), hittegolf, lokaal weer (voorspellingen van Météo-France), weerwaarschuwingen met datum (officiële waarschuwingen van Météo-France en waarschuwingen uit de voorspellingen), widget \"Seizoen en weer\", Flow-kaarten, in het Frans, Engels, Nederlands en Duits.",
+    "de": "Erste öffentliche Version: echte Jahreszeit (automatisch oder fest), Hitzewelle, lokales Wetter (Vorhersagen von Météo-France), datierte Wetterwarnungen (offizielle Warnungen von Météo-France und Warnungen aus den Vorhersagen), Widget „Jahreszeit und Wetter“, Flow-Karten, auf Französisch, Englisch, Niederländisch und Deutsch."
+  },
+  "0.4.0": {
+    "en": "“Season and weather” dashboard widget: season (automatic or forced) and next change, heatwave or vigilance badge, current weather with rain and wind, 24 h rain and gusts chart, next weather alerts with date and time.",
+    "fr": "Widget de tableau de bord « Saison et météo » : saison (automatique ou imposée) et prochain passage, badge canicule ou vigilance, météo du moment avec pluie et vent, graphique pluie et rafales des 24 h, prochaines alertes météo avec date et heure.",
+    "nl": "Dashboard-widget „Seizoen en weer”: seizoen en volgende wissel, hittegolf- of waarschuwingsbadge, actueel weer met regen en wind, grafiek regen en windstoten 24 u, volgende weerwaarschuwingen met datum en tijd.",
+    "de": "Dashboard-Widget „Jahreszeit und Wetter“: Jahreszeit und nächster Wechsel, Hitze- oder Warnstufen-Hinweis, aktuelles Wetter mit Regen und Wind, Diagramm Regen und Böen 24 Std., nächste Wetterwarnungen mit Datum und Uhrzeit."
+  },
+  "0.3.0": {
+    "en": "Dated weather alerts: official Météo-France vigilance for your department (yellow, orange, red, with start and end; free API key) and alerts calculated from the forecast at your own thresholds (gusts, heavy rain, thunderstorms, snow, frost). Flow cards “an alert is announced / starts within N h / starts / ends”, e.g. to raise the blinds before the wind.",
+    "fr": "Alertes météo datées : vigilance officielle Météo-France de votre département (jaune, orange, rouge, avec début et fin ; clé API gratuite) et alertes calculées sur les prévisions à vos propres seuils (rafales, forte pluie, orages, neige, gel). Cartes Flow « une alerte est annoncée / commence dans moins de N h / commence / se termine », par ex. pour relever les stores avant le vent.",
+    "nl": "Weerwaarschuwingen met datum: officiële Météo-France-waarschuwingen voor uw departement (geel, oranje, rood, met begin en einde; gratis API-sleutel) en waarschuwingen uit de voorspelling met eigen drempels (windstoten, zware regen, onweer, sneeuw, vorst). Flow-kaarten “een waarschuwing is aangekondigd / begint binnen N u / begint / eindigt”, bv. om de zonwering op te halen vóór de wind.",
+    "de": "Datierte Wetterwarnungen: offizielle Météo-France-Warnungen für Ihr Département (Gelb, Orange, Rot, mit Beginn und Ende; kostenloser API-Schlüssel) und aus der Vorhersage berechnete Warnungen mit eigenen Schwellen (Böen, Starkregen, Gewitter, Schnee, Frost). Flow-Karten „Warnung angekündigt / beginnt in weniger als N Std. / beginnt / endet“, z. B. um die Markisen vor dem Wind einzufahren."
+  },
+  "0.2.0": {
+    "en": "Weather from Météo-France models (AROME, ARPEGE) via Open-Meteo, no account needed: “Weather” device (temperature, humidity, conditions, rain now / next 2 h / today, wind, gusts, direction), Flow cards for rain and wind, Weather tab, and the weather can be used as the outdoor sensor for the season.",
+    "fr": "Météo des modèles de Météo-France (AROME, ARPEGE) via Open-Meteo, sans compte : appareil « Météo » (température, humidité, temps, pluie maintenant / dans les 2 h / du jour, vent, rafales, direction), cartes Flow pluie et vent, onglet Météo, et la météo peut servir de sonde extérieure pour la saison.",
+    "nl": "Weer van de Météo-France-modellen (AROME, ARPEGE) via Open-Meteo, zonder account: apparaat “Weer” (temperatuur, vochtigheid, weertype, regen nu / komende 2 u / vandaag, wind, windstoten, richting), Flow-kaarten voor regen en wind, tabblad Weer, en het weer kan als buitensensor voor het seizoen dienen.",
+    "de": "Wetter aus den Météo-France-Modellen (AROME, ARPEGE) über Open-Meteo, ohne Konto: Gerät „Wetter“ (Temperatur, Feuchte, Wetterlage, Regen jetzt / nächste 2 Std. / heute, Wind, Böen, Richtung), Flow-Karten für Regen und Wind, Reiter Wetter, und das Wetter kann als Außenfühler für die Jahreszeit dienen."
+  },
+  "0.1.0": {
+    "en": "First version: a “Season” device (winter, spring, summer, autumn) following reference dates, brought forward or delayed by the average outdoor temperature; season can be forced; heatwave in summer, automatic (outdoor sensor thresholds) or forced; Flow cards and tokens.",
+    "fr": "Première version : un appareil « Saison » (hiver, printemps, été, automne) selon des dates de référence, avancées ou retardées par la température extérieure moyenne ; saison imposable ; canicule en été, automatique (seuils sur la sonde extérieure) ou forcée ; cartes Flow et jetons.",
+    "nl": "Eerste versie: een apparaat “Seizoen” (winter, lente, zomer, herfst) volgens referentiedata, vervroegd of vertraagd door de gemiddelde buitentemperatuur; seizoen vast te zetten; hittegolf in de zomer, automatisch (drempels op de buitensensor) of geforceerd; Flow-kaarten en tokens.",
+    "de": "Erste Version: ein Gerät „Jahreszeit“ (Winter, Frühling, Sommer, Herbst) nach Referenzdaten, durch die mittlere Außentemperatur vorgezogen oder verzögert; Jahreszeit festlegbar; Hitzewelle im Sommer, automatisch (Schwellen am Außenfühler) oder erzwungen; Flow-Karten und Tokens."
+  }
+}

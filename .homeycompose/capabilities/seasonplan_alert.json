@@ -1,0 +1,26 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Weather alert in progress",
+    "fr": "Alerte météo en cours",
+    "nl": "Weerwaarschuwing actief",
+    "de": "Wetterwarnung aktiv"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": true,
+  "icon": "/assets/alert.svg",
+  "insightsTitleTrue": {
+    "en": "Alert started",
+    "fr": "Début d’alerte",
+    "nl": "Waarschuwing begonnen",
+    "de": "Warnung begonnen"
+  },
+  "insightsTitleFalse": {
+    "en": "Alert ended",
+    "fr": "Fin d’alerte",
+    "nl": "Waarschuwing beëindigd",
+    "de": "Warnung beendet"
+  }
+}

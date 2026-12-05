@@ -1,0 +1,26 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Heatwave",
+    "fr": "Canicule",
+    "nl": "Hittegolf",
+    "de": "Hitzewelle"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle",
+  "insights": true,
+  "icon": "/assets/heatwave.svg",
+  "insightsTitleTrue": {
+    "en": "Heatwave started",
+    "fr": "Début de canicule",
+    "nl": "Hittegolf begonnen",
+    "de": "Hitzewelle begonnen"
+  },
+  "insightsTitleFalse": {
+    "en": "Heatwave ended",
+    "fr": "Fin de canicule",
+    "nl": "Hittegolf voorbij",
+    "de": "Hitzewelle beendet"
+  }
+}

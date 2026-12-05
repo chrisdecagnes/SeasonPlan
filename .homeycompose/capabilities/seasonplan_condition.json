@@ -1,0 +1,97 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Weather",
+    "fr": "Temps",
+    "nl": "Weer",
+    "de": "Wetter"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "insights": false,
+  "icon": "/assets/weather.svg",
+  "values": [
+    {
+      "id": "clear",
+      "title": {
+        "en": "Clear",
+        "fr": "Ensoleillé",
+        "nl": "Helder",
+        "de": "Klar"
+      }
+    },
+    {
+      "id": "partly_cloudy",
+      "title": {
+        "en": "Partly cloudy",
+        "fr": "Éclaircies",
+        "nl": "Half bewolkt",
+        "de": "Teilweise bewölkt"
+      }
+    },
+    {
+      "id": "cloudy",
+      "title": {
+        "en": "Cloudy",
+        "fr": "Couvert",
+        "nl": "Bewolkt",
+        "de": "Bewölkt"
+      }
+    },
+    {
+      "id": "fog",
+      "title": {
+        "en": "Fog",
+        "fr": "Brouillard",
+        "nl": "Mist",
+        "de": "Nebel"
+      }
+    },
+    {
+      "id": "drizzle",
+      "title": {
+        "en": "Drizzle",
+        "fr": "Bruine",
+        "nl": "Motregen",
+        "de": "Nieselregen"
+      }
+    },
+    {
+      "id": "rain",
+      "title": {
+        "en": "Rain",
+        "fr": "Pluie",
+        "nl": "Regen",
+        "de": "Regen"
+      }
+    },
+    {
+      "id": "showers",
+      "title": {
+        "en": "Showers",
+        "fr": "Averses",
+        "nl": "Buien",
+        "de": "Schauer"
+      }
+    },
+    {
+      "id": "snow",
+      "title": {
+        "en": "Snow",
+        "fr": "Neige",
+        "nl": "Sneeuw",
+        "de": "Schnee"
+      }
+    },
+    {
+      "id": "thunderstorm",
+      "title": {
+        "en": "Thunderstorm",
+        "fr": "Orage",
+        "nl": "Onweer",
+        "de": "Gewitter"
+      }
+    }
+  ]
+}
