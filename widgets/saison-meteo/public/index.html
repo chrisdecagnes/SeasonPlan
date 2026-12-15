@@ -93,7 +93,9 @@
         // saison
         const src = data.seasonSource === 'manual' ? t('widget.manual', { auto: t('season.' + data.autoSeason) }) : t('widget.auto');
         const up = data.upcoming;
-        const nxt = up ? t('widget.next', { season: t('season.' + up.season).toLowerCase(), from: dayDate(up.earliest), to: dayDate(up.latest) }) : '';
+        const nxt = !up ? '' : up.fixed
+          ? t('widget.next_on', { season: t('season.' + up.season).toLowerCase(), date: dayDate(up.nominal) })
+          : t('widget.next', { season: t('season.' + up.season).toLowerCase(), from: dayDate(up.earliest), to: dayDate(up.latest) });
         let badge = '';
         if (data.heatwave) badge = '<span class="badge heat">🔥 ' + esc(t('widget.heatwave')) + '</span>';
         else if (data.vigilance && data.vigilance !== 'green') badge = '<span class="badge ' + data.vigilance + '">⚠️ ' + esc(t('level.' + data.vigilance)) + '</span>';

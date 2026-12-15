@@ -180,6 +180,7 @@
     "auto": "automatisch",
     "manual": "vastgezet (automatisch: __auto__)",
     "next": "__season__ tussen __from__ en __to__",
+    "next_on": "__season__ op __date__",
     "heatwave": "Hittegolf",
     "rainNow": "regen __v__ mm/u",
     "rainAt": "regen om __when__",

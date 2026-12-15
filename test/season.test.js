@@ -38,14 +38,26 @@ test('saison calendrier', () => {
   assert.deepStrictEqual(S.nextNominal('winter', '2026-11-20', cfg.dates), { season: 'spring', date: '2027-03-01' });
 });
 
-test('sans température : dates de référence + fenêtre (passage forcé en fin de fenêtre)', () => {
+test('sans température : dates de référence exactes ; avec moyenne, passage forcé en fin de fenêtre', () => {
   const start = S.autoSeason(null, '2027-02-20', null, cfg);
   assert.strictEqual(start.season, 'winter');
   assert.strictEqual(start.reason, 'start');
-  // sans mesure, le printemps arrive au plus tard le 22 mars (1er mars + 21 j)
-  assert.strictEqual(S.autoSeason(start, '2027-03-21', null, cfg).season, 'winter');
-  const sp = S.autoSeason(start, '2027-03-22', null, cfg);
-  assert.deepStrictEqual([sp.season, sp.since, sp.reason], ['spring', '2027-03-22', 'date']);
+  // sans moyenne (pas de sonde, pas de mesures), le printemps arrive le 1er mars
+  assert.strictEqual(S.autoSeason(start, '2027-02-28', null, cfg).season, 'winter');
+  const sp = S.autoSeason(start, '2027-03-01', null, cfg);
+  assert.deepStrictEqual([sp.season, sp.since, sp.reason], ['spring', '2027-03-01', 'date']);
+  // rattrapage sans moyenne : chaque saison démarre à sa date de référence
+  const late = S.autoSeason(start, '2027-06-10', null, cfg);
+  assert.deepStrictEqual([late.season, late.since], ['summer', '2027-06-01']);
+  // avec une moyenne qui ne remplit pas la condition, le printemps attend le 22 mars (1er mars + 21 j)
+  assert.strictEqual(S.autoSeason(start, '2027-03-21', 5, cfg).season, 'winter');
+  const forced = S.autoSeason(start, '2027-03-22', 5, cfg);
+  assert.deepStrictEqual([forced.season, forced.since, forced.reason], ['spring', '2027-03-22', 'date']);
+  // prochain passage annoncé
+  assert.deepStrictEqual(S.upcoming(start, cfg, true), {
+    season: 'spring', earliest: '2027-03-01', nominal: '2027-03-01', latest: '2027-03-01', fixed: true, threshold: 10, direction: 'above',
+  });
+  assert.strictEqual(S.upcoming(start, cfg).fixed, false);
   // fenêtre 0 : dates fixes
   const fixed = S.normalizeConfig({ window: 0 });
   assert.strictEqual(S.autoSeason(start, '2027-03-01', null, fixed).season, 'spring');
@@ -70,9 +82,10 @@ test('avance et retard selon la moyenne', () => {
 });
 
 test('rattrapage après un long arrêt', () => {
+  // sans mesures pendant l'arrêt : chaque saison a démarré à sa date de référence
   const r = S.autoSeason({ season: 'autumn', since: '2026-09-01' }, '2027-07-01', null, cfg);
   assert.strictEqual(r.season, 'summer');
-  assert.strictEqual(r.since, '2027-06-22');
+  assert.strictEqual(r.since, '2027-06-01');
 });
 
 test('moyenne glissante : jours complets seulement', () => {
