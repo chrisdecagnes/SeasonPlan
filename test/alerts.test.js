@@ -75,7 +75,7 @@ test('service vigilance : clé absente, refusée, département déduit de la pos
 });
 
 test('application : alertes annoncées une fois, « dans moins de N h » une fois, début et fin', async () => {
-  const sim = await startApp({ lang: 'fr', today: '2026-12-05' });
+  const sim = await startApp({ lang: 'fr', now: '2026-12-05T12:00:00Z' });
   try {
     const app = sim.app;
     const trig = sim.homey._triggers;
@@ -136,7 +136,7 @@ test('application : sans clé, seulement les alertes des prévisions', async () 
 });
 
 test('widget « Saison et météo » : état et mise à jour en direct', async () => {
-  const sim = await startApp({ lang: 'fr', today: '2026-12-05' });
+  const sim = await startApp({ lang: 'fr', now: '2026-12-05T12:00:00Z' });
   try {
     const w = sim.app.widgetState();
     assert.ok(['winter', 'autumn'].includes(w.season));
