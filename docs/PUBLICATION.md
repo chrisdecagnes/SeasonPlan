@@ -41,9 +41,11 @@ homey app publish
 
 ### Texte pour la certification (anglais)
 
-> SeasonPlan gives the home its real season (winter, spring, summer, autumn: reference dates shifted by up to three weeks depending on the average outdoor temperature), detects heatwaves, adds a local weather device (Météo-France AROME/ARPEGE forecasts through Open-Meteo, CC BY 4.0) and dated weather alerts (official Météo-France warnings with the user's own free API key, and alerts computed from the forecasts). It is used on its own in Flows, and by my apps ThermoPlan and Global Scheduler (heating/cooling seasons, raising blinds before strong wind).
+> SeasonPlan gives the home its real season: winter, spring, summer and autumn start on reference dates that are moved by up to three weeks depending on the average outdoor temperature of the last days. It also detects heatwaves. The season and the heatwave are used in Flows and by my apps ThermoPlan and Global Scheduler to choose heating or cooling programmes.
 >
-> Permissions: `homey:manager:geolocation` to find the forecast location and the French département for the official warnings; `homey:manager:api` to list the temperature sensors the user can choose as outdoor sensor.
+> About `homey:manager:api`: SeasonPlan only reads devices, it never controls them. In the app settings it lists the devices that have a `measure_temperature` capability, so that the user can pick the sensor that measures the outdoor temperature, and then it reads the temperature of that one sensor every 10 minutes. It does not change any device, Flow, setting or other data. The SDK offers no narrower permission to read the value of a device that belongs to another app. A user who does not want to use a sensor can choose the weather service instead, and then no device is read at all.
+>
+> `homey:manager:geolocation` is used to find the location for the weather service (outdoor temperature when no sensor is chosen).
 
 ## 4. Après la publication
 
