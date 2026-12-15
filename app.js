@@ -166,8 +166,8 @@ class SeasonPlanApp extends Homey.App {
 
   /** Compare avec l'état mémorisé : annoncée, commence, se termine, « dans N h ». */
   async evaluateAlerts(now) {
-    const list = this.computeAlerts(now);
     const seen = this.homey.settings.get('alerts_seen') || {};
+    const list = A.carryIds(this.computeAlerts(now), seen, now);
     const next = {};
     const fire = [];
     list.forEach((a) => {

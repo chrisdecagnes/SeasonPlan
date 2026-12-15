@@ -37,6 +37,47 @@ test('alertes locales : rafales, orage, gel, seuils réglables', () => {
   assert.strictEqual(A.normalizeAlertConfig({ department: '999' }).department, null);
 });
 
+test('suivi : une alerte en cours garde son identifiant quand son début glisse', () => {
+  const cfg = A.normalizeAlertConfig({});
+  const base = Date.parse('2027-01-10T00:00:00Z');
+  // rafales à 70 km/h de 13 h à 19 h (UTC), prévisions horaires sur 48 h
+  const hours = [];
+  for (let i = 0; i < 48; i += 1) {
+    hours.push({
+      t: base + i * H, rain: 0, gusts: i >= 13 && i < 19 ? 70 : 10, code: 1, temp: 5,
+    });
+  }
+  // même logique que SeasonPlanApp.evaluateAlerts, toutes les 10 minutes de 10 h à 21 h
+  let seen = {};
+  const fired = { announced: 0, started: 0, ended: 0 };
+  for (let m = 10 * 60; m <= 21 * 60; m += 10) {
+    const now = base + m * 60000;
+    const list = A.carryIds(A.mergeAlerts([A.forecastAlerts(hours, cfg, now)], now), seen, now);
+    const next = {};
+    list.forEach((a) => {
+      const s = { ...(seen[a.id] || {}) };
+      if (!s.announced) { s.announced = now; fired.announced += 1; }
+      if (A.active(a, now) && !s.started) { s.started = now; fired.started += 1; }
+      s.alert = a;
+      next[a.id] = s;
+      if (A.active(a, now)) assert.strictEqual(a.begin, base + 13 * H); // début d'origine gardé
+    });
+    Object.entries(seen).forEach(([id, s]) => { if (!next[id] && s.started) fired.ended += 1; });
+    seen = next;
+  }
+  assert.deepStrictEqual(fired, { announced: 1, started: 1, ended: 1 });
+  // deux épisodes distincts restent deux alertes ; un autre niveau n'est pas repris
+  const two = [
+    { id: 'x1', source: 'forecast', phenomenon: 'wind', level: 'info', begin: 0, end: 2 * H },
+    { id: 'x2', source: 'forecast', phenomenon: 'wind', level: 'info', begin: 5 * H, end: 6 * H },
+  ];
+  const seenOne = { old: { alert: { ...two[0], id: 'old', begin: -H } } };
+  assert.deepStrictEqual(A.carryIds(two, seenOne, H).map((a) => a.id), ['old', 'x2']);
+  const orange = [{ ...two[0], source: 'vigilance', level: 'orange' }];
+  const seenYellow = { y: { alert: { ...two[0], id: 'y', source: 'vigilance', level: 'yellow' } } };
+  assert.strictEqual(A.carryIds(orange, seenYellow, H)[0].id, 'x1');
+});
+
 test('filtres et niveau de vigilance', () => {
   const al = [{ source: 'vigilance', phenomenon: 'wind', level: 'orange', begin: NOW - H, end: NOW + H }, { source: 'forecast', phenomenon: 'rain', level: 'info', begin: NOW + H, end: NOW + 2 * H }];
   assert.strictEqual(A.vigilanceNow(al, NOW), 'orange');
