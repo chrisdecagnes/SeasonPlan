@@ -139,7 +139,7 @@
     $('m-mean').textContent = deg(st.mean);
     const up = st.upcoming;
     $('m-next-season').textContent = `${EMOJI[up.season]} ${seasonName(up.season)}`;
-    $('m-next').textContent = st.config.window > 0
+    $('m-next').textContent = !up.fixed
       ? __(`settings.next_${up.direction}`, {
         from: fmtDate(up.earliest), to: fmtDate(up.latest, true), t: deg(up.threshold),
       })

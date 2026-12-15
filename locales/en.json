@@ -180,6 +180,7 @@
     "auto": "automatic",
     "manual": "forced (automatic: __auto__)",
     "next": "__season__ between __from__ and __to__",
+    "next_on": "__season__ on __date__",
     "heatwave": "Heatwave",
     "rainNow": "rain __v__ mm/h",
     "rainAt": "rain at __when__",
