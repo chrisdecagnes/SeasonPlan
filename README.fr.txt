@@ -1,22 +1,3 @@
-SeasonPlan donne à votre maison sa vraie saison (hiver, printemps, été, automne), signale la canicule, et ajoute la météo locale et les alertes météo avec leur date et leur heure. Ces informations servent dans vos Flows et dans les autres applications (ThermoPlan, Global Scheduler).
+SeasonPlan donne à votre maison sa vraie saison. L'hiver, le printemps, l'été et l'automne ne commencent pas à date fixe : SeasonPlan suit la température extérieure des derniers jours, mesurée par l'une de vos sondes ou par le service météo, et avance ou retarde le début de chaque saison de trois semaines au plus. Il vous signale aussi l'arrivée d'une canicule. Vous pouvez imposer la saison à tout moment, depuis l'appareil, les réglages ou un Flow.
 
-Appareil « Saison » :
-- Saison automatique : les dates de référence (1er décembre, 1er mars, 1er juin, 1er septembre) sont avancées ou retardées de trois semaines au plus selon la température extérieure moyenne des derniers jours.
-- Ou saison imposée, depuis la tuile, les réglages ou un Flow.
-- Canicule : détectée automatiquement (trois jours chauds avec des nuits chaudes) ou forcée.
-- Température extérieure : une sonde de la maison, ou le service météo.
-
-Appareil « Météo » (prévisions Météo-France AROME et ARPEGE, sans compte) : pluie maintenant, dans les deux heures et sur la journée, vent, rafales, humidité, état du ciel.
-
-Alertes météo datées :
-- vigilance officielle Météo-France de votre département (vent, pluie, orages, crues, neige, canicule, grand froid, avalanches, vagues), avec une clé API gratuite à créer sur le portail API de Météo-France ;
-- alertes calculées sur les prévisions, à vos seuils : rafales, forte pluie, orages, neige, gel.
-Exemple : remonter les stores une heure avant un coup de vent annoncé.
-
-Widget « Saison et météo » : saison, canicule, météo, graphique des prochaines heures et alertes à venir.
-
-Cartes Flow : la saison change ou devient…, une canicule commence ou se termine, il commence ou arrête de pleuvoir, les rafales dépassent…, une alerte météo est annoncée, commence dans moins de…, commence, se termine ; conditions sur la saison, la canicule, la pluie, le vent, le temps et les alertes ; imposer la saison, la canicule, revenir au mode automatique.
-
-Données météo : Météo-France, via Open-Meteo.com (licence CC BY 4.0).
-
-Langues : français, anglais, néerlandais, allemand.
+Servez-vous de la saison et de la canicule dans vos Flows, ou laissez ThermoPlan et Global Scheduler choisir pour vous le bon programme de chauffage ou de climatisation. Un appareil météo, des alertes météo locales et un widget complètent l'application. Les données météo viennent de Météo-France, via Open-Meteo.com (CC BY 4.0).

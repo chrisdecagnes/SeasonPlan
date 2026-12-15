@@ -14,10 +14,10 @@
     "de": "SeasonPlan"
   },
   "description": {
-    "en": "The real season at home, heatwaves, rain, wind and dated weather alerts (Météo-France), for your schedules and Flows",
-    "fr": "La vraie saison à la maison, la canicule, la pluie, le vent et les alertes météo datées (Météo-France), pour vos programmes et vos Flows",
-    "nl": "Het echte seizoen thuis, hittegolven, regen, wind en weerwaarschuwingen met datum (Météo-France), voor je schema's en Flows",
-    "de": "Die echte Jahreszeit, Hitzewellen, Regen, Wind und datierte Wetterwarnungen (Météo-France), für Ihre Zeitpläne und Flows"
+    "en": "The real season at home, for your heating and your Flows",
+    "fr": "La vraie saison à la maison, pour votre chauffage et vos Flows",
+    "nl": "Het echte seizoen in huis, voor je verwarming en je Flows",
+    "de": "Die echte Jahreszeit zu Hause, für Ihre Heizung und Ihre Flows"
   },
   "category": [
     "climate"

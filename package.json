@@ -14,7 +14,8 @@
     "publish-homey": "homey app publish",
     "bench": "node bench/server.js 8125 fr",
     "check-ui": "node bench/check.js",
-    "check-widget": "node bench/widget.js"
+    "check-widget": "node bench/widget.js",
+    "images": "python3 scripts/images.py"
   },
   "dependencies": {
     "homey-api": "^3.4.0"
