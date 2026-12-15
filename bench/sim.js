@@ -166,7 +166,39 @@ function demoDays(today, kind) {
   return days;
 }
 
+/**
+ * Horloge simulée : `new Date()` et `Date.now()` partent de `iso` puis avancent
+ * normalement. Renvoie la fonction qui rétablit la vraie horloge.
+ */
+const RealDate = Date;
+function installClock(iso) {
+  const offset = RealDate.parse(iso) - RealDate.now();
+  if (!Number.isFinite(offset)) throw new Error(`horloge simulée : date invalide ${iso}`);
+  class SimDate extends RealDate {
+    constructor(...args) {
+      if (args.length === 0) super(RealDate.now() + offset);
+      else super(...args);
+    }
+
+    static now() {
+      return RealDate.now() + offset;
+    }
+  }
+  globalThis.Date = SimDate;
+  return () => { globalThis.Date = RealDate; };
+}
+
 async function startApp(opts = {}) {
+  const restoreClock = opts.now ? installClock(opts.now) : () => {};
+  try {
+    return await startSim(opts, restoreClock);
+  } catch (e) {
+    restoreClock();
+    throw e;
+  }
+}
+
+async function startSim(opts, restoreClock) {
   const today = opts.today || new Date().toISOString().slice(0, 10);
   const kind = opts.kind || 'autumn';
   currentApi = mockApi(sensorDevices(kind === 'summer' ? 31 : 6.5));
@@ -201,7 +233,7 @@ async function startApp(opts = {}) {
   await wd.onInit();
   return {
     app, homey, devices,
-    stop: async () => { await app.onUninit(); homey._stop(); },
+    stop: async () => { await app.onUninit(); homey._stop(); restoreClock(); },
   };
 }
 
