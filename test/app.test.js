@@ -41,7 +41,7 @@ test('gestionnaire : saison imposée, canicule forcée seulement en été, effac
 });
 
 test('application : appareil, tuile, cartes Flow, jetons', async () => {
-  const sim = await startApp({ lang: 'fr', today: '2026-12-05' });
+  const sim = await startApp({ lang: 'fr', now: '2026-12-05T12:00:00Z' });
   try {
     const [dev] = sim.devices;
     const season = dev.getCapabilityValue('seasonplan_season');
@@ -86,7 +86,7 @@ test('application : canicule automatique en été', async () => {
 
 test('application : appareil Météo, Flows pluie et rafales, météo comme sonde', async () => {
   globalThis.__benchRainNow = false;
-  const sim = await startApp({ lang: 'fr', today: '2026-12-05' });
+  const sim = await startApp({ lang: 'fr', now: '2026-12-05T12:00:00Z' });
   try {
     const wd = sim.devices.find((d) => d._driver === 'weather');
     assert.strictEqual(wd.getCapabilityValue('seasonplan_weather_temp'), 9.4);
