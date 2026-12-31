@@ -1,0 +1,52 @@
+{
+  "type": "enum",
+  "title": {
+    "en": "Season",
+    "fr": "Saison",
+    "nl": "Seizoen",
+    "de": "Jahreszeit"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "picker",
+  "insights": false,
+  "icon": "/assets/season.svg",
+  "values": [
+    {
+      "id": "winter",
+      "title": {
+        "en": "Winter",
+        "fr": "Hiver",
+        "nl": "Winter",
+        "de": "Winter"
+      }
+    },
+    {
+      "id": "spring",
+      "title": {
+        "en": "Spring",
+        "fr": "Printemps",
+        "nl": "Lente",
+        "de": "Frühling"
+      }
+    },
+    {
+      "id": "summer",
+      "title": {
+        "en": "Summer",
+        "fr": "Été",
+        "nl": "Zomer",
+        "de": "Sommer"
+      }
+    },
+    {
+      "id": "autumn",
+      "title": {
+        "en": "Autumn",
+        "fr": "Automne",
+        "nl": "Herfst",
+        "de": "Herbst"
+      }
+    }
+  ]
+}

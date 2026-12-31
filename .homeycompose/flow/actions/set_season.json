@@ -1,0 +1,70 @@
+{
+  "title": {
+    "en": "Force the season …",
+    "fr": "Imposer la saison …",
+    "nl": "Seizoen vastzetten op …",
+    "de": "Jahreszeit festlegen …"
+  },
+  "titleFormatted": {
+    "en": "Force the season to [[season]]",
+    "fr": "Imposer la saison : [[season]]",
+    "nl": "Seizoen vastzetten op [[season]]",
+    "de": "Jahreszeit festlegen auf [[season]]"
+  },
+  "hint": {
+    "en": "Stays until you switch back to the automatic season.",
+    "fr": "Reste imposée jusqu’au retour en saison automatique.",
+    "nl": "Blijft tot je terugschakelt naar automatisch.",
+    "de": "Bleibt bis zur Rückkehr zur automatischen Jahreszeit."
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "season",
+      "title": {
+        "en": "Season",
+        "fr": "Saison",
+        "nl": "Seizoen",
+        "de": "Jahreszeit"
+      },
+      "values": [
+        {
+          "id": "winter",
+          "title": {
+            "en": "winter",
+            "fr": "l’hiver",
+            "nl": "winter",
+            "de": "Winter"
+          }
+        },
+        {
+          "id": "spring",
+          "title": {
+            "en": "spring",
+            "fr": "le printemps",
+            "nl": "lente",
+            "de": "Frühling"
+          }
+        },
+        {
+          "id": "summer",
+          "title": {
+            "en": "summer",
+            "fr": "l’été",
+            "nl": "zomer",
+            "de": "Sommer"
+          }
+        },
+        {
+          "id": "autumn",
+          "title": {
+            "en": "autumn",
+            "fr": "l’automne",
+            "nl": "herfst",
+            "de": "Herbst"
+          }
+        }
+      ]
+    }
+  ]
+}

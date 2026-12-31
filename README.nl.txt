@@ -1,0 +1,3 @@
+SeasonPlan geeft je huis zijn echte seizoen. Winter, lente, zomer en herfst beginnen niet op een vaste datum: SeasonPlan volgt de buitentemperatuur van de afgelopen dagen, gemeten door een van je sensoren, en vervroegt of verlaat het begin van elk seizoen met hoogstens drie weken. Het meldt ook wanneer er een hittegolf begint. Je kunt het seizoen op elk moment zelf instellen, via het apparaat, de instellingen of een Flow.
+
+Gebruik het seizoen en de hittegolf in je Flows, of laat ThermoPlan en Global Scheduler het juiste verwarmings- of koelprogramma voor je kiezen. Gebruik je ook de app Météo France van Henri Dominique Rapin, dan kan SeasonPlan de temperatuur van je gemeente volgen en toont de widget het seizoen naast het weer en de waarschuwingen uit die app.

@@ -1,0 +1,686 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "fr.cpistre.seasonplan",
+  "version": "1.1.0",
+  "compatibility": ">=12.3.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "SeasonPlan",
+    "fr": "SeasonPlan",
+    "nl": "SeasonPlan",
+    "de": "SeasonPlan"
+  },
+  "description": {
+    "en": "The real season at home, for your heating and your Flows",
+    "fr": "La vraie saison à la maison, pour votre chauffage et vos Flows",
+    "nl": "Het echte seizoen in huis, voor je verwarming en je Flows",
+    "de": "Die echte Jahreszeit zu Hause, für Ihre Heizung und Ihre Flows"
+  },
+  "category": [
+    "climate"
+  ],
+  "tags": {
+    "en": [
+      "season",
+      "winter",
+      "summer",
+      "heatwave",
+      "heating",
+      "air conditioning",
+      "schedule"
+    ],
+    "fr": [
+      "saison",
+      "hiver",
+      "été",
+      "canicule",
+      "chauffage",
+      "climatisation",
+      "programmation"
+    ],
+    "nl": [
+      "seizoen",
+      "winter",
+      "zomer",
+      "hittegolf",
+      "verwarming",
+      "airco",
+      "schema"
+    ],
+    "de": [
+      "Jahreszeit",
+      "Winter",
+      "Sommer",
+      "Hitzewelle",
+      "Heizung",
+      "Klimaanlage",
+      "Zeitplan"
+    ]
+  },
+  "permissions": [
+    "homey:manager:api"
+  ],
+  "brandColor": "#2F9E44",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Christophe Pistre"
+  },
+  "source": "https://github.com/chrisdecagnes/SeasonPlan",
+  "bugs": {
+    "url": "https://github.com/chrisdecagnes/SeasonPlan/issues"
+  },
+  "support": "https://github.com/chrisdecagnes/SeasonPlan/issues",
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "getSensors": {
+      "method": "GET",
+      "path": "/sensors"
+    },
+    "putConfig": {
+      "method": "PUT",
+      "path": "/config"
+    },
+    "setSeason": {
+      "method": "POST",
+      "path": "/season"
+    },
+    "setHeatwave": {
+      "method": "POST",
+      "path": "/heatwave"
+    },
+    "getBackup": {
+      "method": "GET",
+      "path": "/backup"
+    },
+    "putBackup": {
+      "method": "PUT",
+      "path": "/backup"
+    },
+    "getWeather": {
+      "method": "GET",
+      "path": "/weather"
+    },
+    "getAlerts": {
+      "method": "GET",
+      "path": "/alerts"
+    },
+    "putWeatherSource": {
+      "method": "PUT",
+      "path": "/weather/source"
+    }
+  },
+  "flow": {
+    "triggers": [
+      {
+        "title": {
+          "en": "The heatwave ends",
+          "fr": "La canicule se termine",
+          "nl": "De hittegolf is voorbij",
+          "de": "Die Hitzewelle endet"
+        },
+        "id": "heatwave_ended"
+      },
+      {
+        "title": {
+          "en": "A heatwave starts",
+          "fr": "Une canicule commence",
+          "nl": "Een hittegolf begint",
+          "de": "Eine Hitzewelle beginnt"
+        },
+        "id": "heatwave_started"
+      },
+      {
+        "title": {
+          "en": "The season becomes …",
+          "fr": "La saison devient …",
+          "nl": "Het seizoen wordt …",
+          "de": "Die Jahreszeit wird …"
+        },
+        "titleFormatted": {
+          "en": "The season becomes [[season]]",
+          "fr": "La saison devient [[season]]",
+          "nl": "Het seizoen wordt [[season]]",
+          "de": "Die Jahreszeit wird [[season]]"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "season",
+            "title": {
+              "en": "Season",
+              "fr": "Saison",
+              "nl": "Seizoen",
+              "de": "Jahreszeit"
+            },
+            "values": [
+              {
+                "id": "winter",
+                "title": {
+                  "en": "winter",
+                  "fr": "l’hiver",
+                  "nl": "winter",
+                  "de": "Winter"
+                }
+              },
+              {
+                "id": "spring",
+                "title": {
+                  "en": "spring",
+                  "fr": "le printemps",
+                  "nl": "lente",
+                  "de": "Frühling"
+                }
+              },
+              {
+                "id": "summer",
+                "title": {
+                  "en": "summer",
+                  "fr": "l’été",
+                  "nl": "zomer",
+                  "de": "Sommer"
+                }
+              },
+              {
+                "id": "autumn",
+                "title": {
+                  "en": "autumn",
+                  "fr": "l’automne",
+                  "nl": "herfst",
+                  "de": "Herbst"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "season_becomes"
+      },
+      {
+        "title": {
+          "en": "The season changed",
+          "fr": "La saison a changé",
+          "nl": "Het seizoen is veranderd",
+          "de": "Die Jahreszeit hat sich geändert"
+        },
+        "tokens": [
+          {
+            "name": "season",
+            "type": "string",
+            "title": {
+              "en": "Season (id)",
+              "fr": "Saison (code)",
+              "nl": "Seizoen (code)",
+              "de": "Jahreszeit (Code)"
+            },
+            "example": "summer"
+          },
+          {
+            "name": "label",
+            "type": "string",
+            "title": {
+              "en": "Season",
+              "fr": "Saison",
+              "nl": "Seizoen",
+              "de": "Jahreszeit"
+            },
+            "example": {
+              "en": "Summer",
+              "fr": "Été",
+              "nl": "Zomer",
+              "de": "Sommer"
+            }
+          },
+          {
+            "name": "previous",
+            "type": "string",
+            "title": {
+              "en": "Previous season",
+              "fr": "Saison précédente",
+              "nl": "Vorig seizoen",
+              "de": "Vorherige Jahreszeit"
+            },
+            "example": {
+              "en": "Spring",
+              "fr": "Printemps",
+              "nl": "Lente",
+              "de": "Frühling"
+            }
+          }
+        ],
+        "id": "season_changed"
+      }
+    ],
+    "conditions": [
+      {
+        "title": {
+          "en": "The season !{{is|is not}} automatic",
+          "fr": "La saison !{{est|n'est pas}} automatique",
+          "nl": "Het seizoen !{{is|is niet}} automatisch",
+          "de": "Die Jahreszeit !{{ist|ist nicht}} automatisch"
+        },
+        "id": "is_auto"
+      },
+      {
+        "title": {
+          "en": "A heatwave !{{is|is not}} in progress",
+          "fr": "Une canicule !{{est|n'est pas}} en cours",
+          "nl": "Er !{{is|is geen}} hittegolf bezig",
+          "de": "Eine Hitzewelle !{{ist|ist nicht}} im Gange"
+        },
+        "id": "is_heatwave"
+      },
+      {
+        "title": {
+          "en": "The season !{{is|is not}} …",
+          "fr": "La saison !{{est|n'est pas}} …",
+          "nl": "Het seizoen !{{is|is niet}} …",
+          "de": "Die Jahreszeit !{{ist|ist nicht}} …"
+        },
+        "titleFormatted": {
+          "en": "The season !{{is|is not}} [[season]]",
+          "fr": "La saison !{{est|n'est pas}} [[season]]",
+          "nl": "Het seizoen !{{is|is niet}} [[season]]",
+          "de": "Die Jahreszeit !{{ist|ist nicht}} [[season]]"
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "season",
+            "title": {
+              "en": "Season",
+              "fr": "Saison",
+              "nl": "Seizoen",
+              "de": "Jahreszeit"
+            },
+            "values": [
+              {
+                "id": "winter",
+                "title": {
+                  "en": "winter",
+                  "fr": "l’hiver",
+                  "nl": "winter",
+                  "de": "Winter"
+                }
+              },
+              {
+                "id": "spring",
+                "title": {
+                  "en": "spring",
+                  "fr": "le printemps",
+                  "nl": "lente",
+                  "de": "Frühling"
+                }
+              },
+              {
+                "id": "summer",
+                "title": {
+                  "en": "summer",
+                  "fr": "l’été",
+                  "nl": "zomer",
+                  "de": "Sommer"
+                }
+              },
+              {
+                "id": "autumn",
+                "title": {
+                  "en": "autumn",
+                  "fr": "l’automne",
+                  "nl": "herfst",
+                  "de": "Herbst"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "season_is"
+      }
+    ],
+    "actions": [
+      {
+        "title": {
+          "en": "Switch back to the automatic season",
+          "fr": "Revenir à la saison automatique",
+          "nl": "Terug naar automatisch seizoen",
+          "de": "Zur automatischen Jahreszeit zurückkehren"
+        },
+        "id": "set_auto"
+      },
+      {
+        "title": {
+          "en": "Heatwave …",
+          "fr": "Canicule …",
+          "nl": "Hittegolf …",
+          "de": "Hitzewelle …"
+        },
+        "titleFormatted": {
+          "en": "Heatwave: [[value]]",
+          "fr": "Canicule : [[value]]",
+          "nl": "Hittegolf: [[value]]",
+          "de": "Hitzewelle: [[value]]"
+        },
+        "hint": {
+          "en": "Forcing a heatwave on is only possible in summer.",
+          "fr": "Forcer la canicule n’est possible qu’en été.",
+          "nl": "Een hittegolf forceren kan alleen in de zomer.",
+          "de": "Eine Hitzewelle erzwingen geht nur im Sommer."
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "value",
+            "title": {
+              "en": "Heatwave",
+              "fr": "Canicule",
+              "nl": "Hittegolf",
+              "de": "Hitzewelle"
+            },
+            "values": [
+              {
+                "id": "on",
+                "title": {
+                  "en": "force on",
+                  "fr": "forcer en marche",
+                  "nl": "aan forceren",
+                  "de": "erzwingen"
+                }
+              },
+              {
+                "id": "off",
+                "title": {
+                  "en": "force off",
+                  "fr": "forcer à l’arrêt",
+                  "nl": "uit forceren",
+                  "de": "aus erzwingen"
+                }
+              },
+              {
+                "id": "auto",
+                "title": {
+                  "en": "automatic",
+                  "fr": "automatique",
+                  "nl": "automatisch",
+                  "de": "automatisch"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "set_heatwave"
+      },
+      {
+        "title": {
+          "en": "Force the season …",
+          "fr": "Imposer la saison …",
+          "nl": "Seizoen vastzetten op …",
+          "de": "Jahreszeit festlegen …"
+        },
+        "titleFormatted": {
+          "en": "Force the season to [[season]]",
+          "fr": "Imposer la saison : [[season]]",
+          "nl": "Seizoen vastzetten op [[season]]",
+          "de": "Jahreszeit festlegen auf [[season]]"
+        },
+        "hint": {
+          "en": "Stays until you switch back to the automatic season.",
+          "fr": "Reste imposée jusqu’au retour en saison automatique.",
+          "nl": "Blijft tot je terugschakelt naar automatisch.",
+          "de": "Bleibt bis zur Rückkehr zur automatischen Jahreszeit."
+        },
+        "args": [
+          {
+            "type": "dropdown",
+            "name": "season",
+            "title": {
+              "en": "Season",
+              "fr": "Saison",
+              "nl": "Seizoen",
+              "de": "Jahreszeit"
+            },
+            "values": [
+              {
+                "id": "winter",
+                "title": {
+                  "en": "winter",
+                  "fr": "l’hiver",
+                  "nl": "winter",
+                  "de": "Winter"
+                }
+              },
+              {
+                "id": "spring",
+                "title": {
+                  "en": "spring",
+                  "fr": "le printemps",
+                  "nl": "lente",
+                  "de": "Frühling"
+                }
+              },
+              {
+                "id": "summer",
+                "title": {
+                  "en": "summer",
+                  "fr": "l’été",
+                  "nl": "zomer",
+                  "de": "Sommer"
+                }
+              },
+              {
+                "id": "autumn",
+                "title": {
+                  "en": "autumn",
+                  "fr": "l’automne",
+                  "nl": "herfst",
+                  "de": "Herbst"
+                }
+              }
+            ]
+          }
+        ],
+        "id": "set_season"
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "name": {
+        "en": "Season",
+        "fr": "Saison",
+        "nl": "Seizoen",
+        "de": "Jahreszeit"
+      },
+      "class": "sensor",
+      "capabilities": [
+        "seasonplan_season",
+        "seasonplan_heatwave",
+        "seasonplan_auto",
+        "seasonplan_mean"
+      ],
+      "capabilitiesOptions": {},
+      "platforms": [
+        "local"
+      ],
+      "connectivity": [],
+      "images": {
+        "small": "/drivers/season/assets/images/small.png",
+        "large": "/drivers/season/assets/images/large.png",
+        "xlarge": "/drivers/season/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "list_devices",
+          "template": "list_devices",
+          "navigation": {
+            "next": "add_devices"
+          }
+        },
+        {
+          "id": "add_devices",
+          "template": "add_devices"
+        }
+      ],
+      "id": "season"
+    }
+  ],
+  "widgets": {
+    "saison-meteo": {
+      "name": {
+        "en": "Season and weather",
+        "fr": "Saison et météo",
+        "nl": "Seizoen en weer",
+        "de": "Jahreszeit und Wetter"
+      },
+      "height": 180,
+      "transparent": false,
+      "settings": [
+        {
+          "id": "show_weather",
+          "type": "checkbox",
+          "value": true,
+          "title": {
+            "en": "Show the weather (Météo France app)",
+            "fr": "Afficher la météo (app Météo France)",
+            "nl": "Weer tonen (app Météo France)",
+            "de": "Wetter anzeigen (App Météo France)"
+          }
+        },
+        {
+          "id": "show_alerts",
+          "type": "checkbox",
+          "value": true,
+          "title": {
+            "en": "Show the weather warnings (Météo France app)",
+            "fr": "Afficher les vigilances (app Météo France)",
+            "nl": "Weerwaarschuwingen tonen (app Météo France)",
+            "de": "Wetterwarnungen anzeigen (App Météo France)"
+          }
+        }
+      ],
+      "api": {
+        "getState": {
+          "method": "GET",
+          "path": "/state"
+        }
+      },
+      "id": "saison-meteo"
+    }
+  },
+  "capabilities": {
+    "seasonplan_auto": {
+      "type": "boolean",
+      "title": {
+        "en": "Automatic season",
+        "fr": "Saison automatique",
+        "nl": "Automatisch seizoen",
+        "de": "Automatische Jahreszeit"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "insights": false,
+      "icon": "/assets/auto.svg"
+    },
+    "seasonplan_heatwave": {
+      "type": "boolean",
+      "title": {
+        "en": "Heatwave",
+        "fr": "Canicule",
+        "nl": "Hittegolf",
+        "de": "Hitzewelle"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "insights": true,
+      "icon": "/assets/heatwave.svg",
+      "insightsTitleTrue": {
+        "en": "Heatwave started",
+        "fr": "Début de canicule",
+        "nl": "Hittegolf begonnen",
+        "de": "Hitzewelle begonnen"
+      },
+      "insightsTitleFalse": {
+        "en": "Heatwave ended",
+        "fr": "Fin de canicule",
+        "nl": "Hittegolf voorbij",
+        "de": "Hitzewelle beendet"
+      }
+    },
+    "seasonplan_mean": {
+      "type": "number",
+      "title": {
+        "en": "Average outdoor temperature",
+        "fr": "Température extérieure moyenne",
+        "nl": "Gemiddelde buitentemperatuur",
+        "de": "Durchschnittliche Außentemperatur"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "units": "°C",
+      "decimals": 1,
+      "insights": true,
+      "icon": "/assets/mean.svg"
+    },
+    "seasonplan_season": {
+      "type": "enum",
+      "title": {
+        "en": "Season",
+        "fr": "Saison",
+        "nl": "Seizoen",
+        "de": "Jahreszeit"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "picker",
+      "insights": false,
+      "icon": "/assets/season.svg",
+      "values": [
+        {
+          "id": "winter",
+          "title": {
+            "en": "Winter",
+            "fr": "Hiver",
+            "nl": "Winter",
+            "de": "Winter"
+          }
+        },
+        {
+          "id": "spring",
+          "title": {
+            "en": "Spring",
+            "fr": "Printemps",
+            "nl": "Lente",
+            "de": "Frühling"
+          }
+        },
+        {
+          "id": "summer",
+          "title": {
+            "en": "Summer",
+            "fr": "Été",
+            "nl": "Zomer",
+            "de": "Sommer"
+          }
+        },
+        {
+          "id": "autumn",
+          "title": {
+            "en": "Autumn",
+            "fr": "Automne",
+            "nl": "Herfst",
+            "de": "Herbst"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,3 @@
+SeasonPlan gives your home its real season. Winter, spring, summer and autumn do not start on a fixed date: SeasonPlan follows the outdoor temperature of the last days, measured by one of your sensors, and moves the start of each season forward or back by up to three weeks. It also tells you when a heatwave sets in. You can set the season yourself at any time, from the device, the settings or a Flow.
+
+Use the season and the heatwave in your Flows, or let ThermoPlan and Global Scheduler pick the right heating or cooling programme for you. If you also use the Météo France app by Henri Dominique Rapin, SeasonPlan can follow the temperature of your town, and its widget shows the season next to the weather and warnings read from that app.

@@ -1,0 +1,61 @@
+{
+  "title": {
+    "en": "Heatwave …",
+    "fr": "Canicule …",
+    "nl": "Hittegolf …",
+    "de": "Hitzewelle …"
+  },
+  "titleFormatted": {
+    "en": "Heatwave: [[value]]",
+    "fr": "Canicule : [[value]]",
+    "nl": "Hittegolf: [[value]]",
+    "de": "Hitzewelle: [[value]]"
+  },
+  "hint": {
+    "en": "Forcing a heatwave on is only possible in summer.",
+    "fr": "Forcer la canicule n’est possible qu’en été.",
+    "nl": "Een hittegolf forceren kan alleen in de zomer.",
+    "de": "Eine Hitzewelle erzwingen geht nur im Sommer."
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "value",
+      "title": {
+        "en": "Heatwave",
+        "fr": "Canicule",
+        "nl": "Hittegolf",
+        "de": "Hitzewelle"
+      },
+      "values": [
+        {
+          "id": "on",
+          "title": {
+            "en": "force on",
+            "fr": "forcer en marche",
+            "nl": "aan forceren",
+            "de": "erzwingen"
+          }
+        },
+        {
+          "id": "off",
+          "title": {
+            "en": "force off",
+            "fr": "forcer à l’arrêt",
+            "nl": "uit forceren",
+            "de": "aus erzwingen"
+          }
+        },
+        {
+          "id": "auto",
+          "title": {
+            "en": "automatic",
+            "fr": "automatique",
+            "nl": "automatisch",
+            "de": "automatisch"
+          }
+        }
+      ]
+    }
+  ]
+}

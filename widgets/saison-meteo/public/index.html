@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    :root {
+      --c-text: var(--homey-text-color, #1d1d1f);
+      --c-light: var(--homey-text-color-light, #8a8a8e);
+      --c-line: var(--homey-line-color, rgba(128,128,128,.18));
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 12px 14px 8px; font-family: var(--homey-font-family, -apple-system, "Segoe UI", Roboto, sans-serif); color: var(--c-text); }
+    .top { display: flex; align-items: center; gap: 12px; }
+    .emoji { font-size: 34px; line-height: 1; }
+    .season { flex: 1; min-width: 0; }
+    .sname { font-weight: 700; font-size: 18px; }
+    .ssub { font-size: 12px; color: var(--c-light); line-height: 1.35; }
+    .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 12px; white-space: nowrap; }
+    .badge.heat { background: rgba(229,57,53,.16); color: #D32F2F; }
+    .badge.yellow { background: rgba(250,204,21,.28); color: #8A6A00; }
+    .badge.orange { background: rgba(249,115,22,.24); color: #B45309; }
+    .badge.red { background: rgba(239,68,68,.26); color: #B91C1C; }
+    .wx { display: flex; align-items: center; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--c-line); }
+    .wx .cond { font-size: 28px; line-height: 1; }
+    .wx .temp { font-weight: 700; font-size: 20px; white-space: nowrap; }
+    .wx .det { flex: 1; min-width: 0; font-size: 12px; color: var(--c-light); line-height: 1.45; }
+    .wx .det b { color: var(--c-text); font-weight: 600; }
+    .al { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--c-line); font-size: 13px; }
+    .al:first-of-type { margin-top: 8px; }
+    .al .ic { font-size: 18px; flex: none; }
+    .al .tx { flex: 1; min-width: 0; }
+    .al .tl { font-weight: 600; }
+    .al .tl::first-letter { text-transform: uppercase; }
+    .lvl { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 6px; margin-left: 4px; vertical-align: 1px; background: rgba(128,128,128,.15); color: var(--c-light); }
+    .lvl.yellow { background: #FFEC99; color: #6B5300; }
+    .lvl.orange { background: #FFC078; color: #7A3500; }
+    .lvl.red { background: #FF8787; color: #5C0000; }
+    .none { font-size: 12px; color: var(--c-light); margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--c-line); }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/javascript">
+    function onHomeyReady(Homey) {
+      const settings = Homey.getSettings() || {};
+      const showWeather = settings.show_weather !== false;
+      const showAlerts = settings.show_alerts !== false;
+      const root = document.getElementById('root');
+      const SEASON = { winter: '❄️', spring: '🌱', summer: '☀️', autumn: '🍂' };
+      const COND = { clear: '☀️', partly_cloudy: '⛅', cloudy: '☁️', fog: '🌫️', rain: '🌧️', snow: '🌨️', thunderstorm: '⛈️' };
+      const PH = { wind: '💨', rain: '🌧️', storm: '⛈️', flood: '🌊', snow: '❄️', heat: '🔥', cold: '🥶', avalanche: '🏔️', waves: '🌊' };
+      let data = null;
+      const t = (k, v) => { let s = Homey.__(k) || k; Object.entries(v || {}).forEach(([a, b]) => { s = s.split('__' + a + '__').join(b); }); return s; };
+      const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const loc = () => t('settings.locale');
+      const num = (v, d) => (typeof v === 'number' ? v.toFixed(d == null ? 1 : d).replace('.', t('settings.decimal')) : '—');
+      function dayDate(key) {
+        try { const [y, m, d] = key.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(loc(), { timeZone: 'UTC', day: 'numeric', month: 'short' }); } catch (e) { return key; }
+      }
+      function render(d) {
+        if (d) data = d;
+        if (!data) return;
+        let html = '';
+        // saison
+        const src = data.seasonSource === 'manual' ? t('widget.manual', { auto: t('season.' + data.autoSeason) }) : t('widget.auto');
+        const up = data.upcoming;
+        const nxt = !up ? '' : up.fixed
+          ? t('widget.next_on', { season: t('season.' + up.season).toLowerCase(), date: dayDate(up.nominal) })
+          : t('widget.next', { season: t('season.' + up.season).toLowerCase(), from: dayDate(up.earliest), to: dayDate(up.latest) });
+        let badge = '';
+        if (data.heatwave) badge = '<span class="badge heat">🔥 ' + esc(t('widget.heatwave')) + '</span>';
+        else if (data.vigilance && data.vigilance.level && data.vigilance.level !== 'green') badge = '<span class="badge ' + data.vigilance.level + '">⚠️ ' + esc(t('widget.vigilance') + ' ' + t('level.' + data.vigilance.level)) + '</span>';
+        html += '<div class="top"><span class="emoji">' + (SEASON[data.season] || '') + '</span><div class="season"><div class="sname">'
+          + esc(t('season.' + data.season)) + '</div><div class="ssub">' + esc(src) + (nxt ? '<br>' + esc(nxt) : '') + '</div></div>' + badge + '</div>';
+        // météo et vigilance : lues dans l'app Météo France
+        if (!data.linked) {
+          if (showWeather || showAlerts) html += '<div class="none">' + esc(t('widget.install')) + '</div>';
+        } else {
+          const w = data.weather;
+          if (showWeather && w) {
+            const rain = w.rainSoon === null ? '—' : w.rainSoon ? '<b>' + esc(t('widget.rainSoon')) + '</b>' : esc(t('widget.rainNo'));
+            html += '<div class="wx"><span class="cond">' + (COND[w.icon] || '🌡️') + '</span><span class="temp">' + num(w.temperature) + '°</span>'
+              + '<div class="det">' + (w.condition ? esc(w.condition) + ' · ' : '') + num(w.tmin, 0) + '° / ' + num(w.tmax, 0) + '°<br>'
+              + '🌧️ ' + rain + '<br>💨 ' + num(w.wind, 0) + ' km/h ' + esc(w.windDirection || '') + ' (' + esc(t('widget.gusts', { v: num(w.gusts, 0) })) + ')</div></div>';
+          } else if (showWeather) {
+            html += '<div class="none">' + esc(t('widget.noWeather')) + '</div>';
+          }
+          const v = data.vigilance;
+          if (showAlerts && v) {
+            if (!v.alerts.length) html += '<div class="none">✅ ' + esc(t('settings.al_none')) + '</div>';
+            v.alerts.slice(0, 3).forEach((a) => {
+              html += '<div class="al"><span class="ic">' + (PH[a.phenomenon] || '⚠️') + '</span><div class="tx"><div class="tl">'
+                + esc(t('phenomenon.' + a.phenomenon)) + '<span class="lvl ' + a.level + '">' + esc(t('level.' + a.level)) + '</span></div></div></div>';
+            });
+          }
+        }
+        root.innerHTML = html;
+        Homey.setHeight(Math.max(80, document.body.scrollHeight));
+      }
+      const refresh = () => Homey.api('GET', '/state').then(render).catch(console.error);
+      Homey.on('stateChanged', render);
+      setInterval(refresh, 5 * 60 * 1000);
+      Homey.api('GET', '/state')
+        .then((d) => { render(d); Homey.ready(); })
+        .catch((err) => { console.error(err); Homey.ready(); });
+    }
+  </script>
+</body>
+</html>

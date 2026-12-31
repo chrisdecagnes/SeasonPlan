@@ -1,0 +1,121 @@
+{
+  "id": "fr.cpistre.seasonplan",
+  "version": "1.1.0",
+  "compatibility": ">=12.3.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "SeasonPlan",
+    "fr": "SeasonPlan",
+    "nl": "SeasonPlan",
+    "de": "SeasonPlan"
+  },
+  "description": {
+    "en": "The real season at home, for your heating and your Flows",
+    "fr": "La vraie saison à la maison, pour votre chauffage et vos Flows",
+    "nl": "Het echte seizoen in huis, voor je verwarming en je Flows",
+    "de": "Die echte Jahreszeit zu Hause, für Ihre Heizung und Ihre Flows"
+  },
+  "category": [
+    "climate"
+  ],
+  "tags": {
+    "en": [
+      "season",
+      "winter",
+      "summer",
+      "heatwave",
+      "heating",
+      "air conditioning",
+      "schedule"
+    ],
+    "fr": [
+      "saison",
+      "hiver",
+      "été",
+      "canicule",
+      "chauffage",
+      "climatisation",
+      "programmation"
+    ],
+    "nl": [
+      "seizoen",
+      "winter",
+      "zomer",
+      "hittegolf",
+      "verwarming",
+      "airco",
+      "schema"
+    ],
+    "de": [
+      "Jahreszeit",
+      "Winter",
+      "Sommer",
+      "Hitzewelle",
+      "Heizung",
+      "Klimaanlage",
+      "Zeitplan"
+    ]
+  },
+  "permissions": [
+    "homey:manager:api"
+  ],
+  "brandColor": "#2F9E44",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Christophe Pistre"
+  },
+  "source": "https://github.com/chrisdecagnes/SeasonPlan",
+  "bugs": {
+    "url": "https://github.com/chrisdecagnes/SeasonPlan/issues"
+  },
+  "support": "https://github.com/chrisdecagnes/SeasonPlan/issues",
+  "api": {
+    "getStatus": {
+      "method": "GET",
+      "path": "/status"
+    },
+    "getSensors": {
+      "method": "GET",
+      "path": "/sensors"
+    },
+    "putConfig": {
+      "method": "PUT",
+      "path": "/config"
+    },
+    "setSeason": {
+      "method": "POST",
+      "path": "/season"
+    },
+    "setHeatwave": {
+      "method": "POST",
+      "path": "/heatwave"
+    },
+    "getBackup": {
+      "method": "GET",
+      "path": "/backup"
+    },
+    "putBackup": {
+      "method": "PUT",
+      "path": "/backup"
+    },
+    "getWeather": {
+      "method": "GET",
+      "path": "/weather"
+    },
+    "getAlerts": {
+      "method": "GET",
+      "path": "/alerts"
+    },
+    "putWeatherSource": {
+      "method": "PUT",
+      "path": "/weather/source"
+    }
+  }
+}

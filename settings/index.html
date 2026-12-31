@@ -1,0 +1,159 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script type="text/javascript" src="/homey.js" data-origin="settings"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="sp">
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="season" data-i18n="settings.tabs.season">Saison</button>
+    <button class="tab" data-tab="weather" data-i18n="settings.tabs.weather">Météo</button>
+    <button class="tab" data-tab="options" data-i18n="settings.tabs.options">Réglages</button>
+  </nav>
+
+  <!-- ===================================================== Saison -->
+  <section id="tab-season" class="panel">
+    <div class="card">
+      <div class="hero">
+        <div class="emoji" id="s-emoji">🍂</div>
+        <div>
+          <div class="name" id="s-name">—</div>
+          <div class="muted" id="s-source"></div>
+          <div class="badge hidden" id="s-badge" data-i18n="settings.heatwave_on">Canicule en cours</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 data-i18n="settings.season_mode">Saison</h3>
+    <div class="card">
+      <div class="seg" id="s-seg"></div>
+      <p class="muted" data-i18n="settings.season_hint">Choisir une saison l’impose jusqu’au retour en « Auto ».</p>
+    </div>
+
+    <h3 data-i18n="settings.heatwave">Canicule</h3>
+    <div class="card">
+      <div class="seg" id="h-seg"></div>
+      <p class="muted" id="h-info"></p>
+    </div>
+
+    <h3 data-i18n="settings.measures">Mesures</h3>
+    <div class="card">
+      <p class="warn hidden" id="m-nosensor" data-i18n="settings.no_sensor">Aucune sonde extérieure : la saison suit les dates de référence (onglet Réglages).</p>
+      <div class="kv"><span id="m-mean-label"></span><span id="m-mean">—</span></div>
+      <div class="kv"><span data-i18n="settings.next">Prochain passage</span><span id="m-next-season">—</span></div>
+      <p class="muted" id="m-next"></p>
+      <svg id="chart" class="chart" viewBox="0 0 360 170" role="img"></svg>
+      <div class="legend">
+        <span><i style="background:#A5D8FF"></i><span data-i18n="settings.legend_range">min – max du jour</span></span>
+        <span><i style="background:#1971C2"></i><span data-i18n="settings.legend_mean">moyenne du jour</span></span>
+        <span><i style="background:#2F9E44"></i><span data-i18n="settings.legend_threshold">seuil du prochain passage</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== Météo -->
+  <section id="tab-weather" class="panel hidden">
+    <div id="w-install" class="hidden">
+      <h3 data-i18n="settings.w_install_title">App Météo France</h3>
+      <div class="card">
+        <p data-i18n="settings.w_install"></p>
+        <div class="actions"><button class="btn primary" id="w-install-btn" data-i18n="settings.w_install_btn">Voir l’app Météo France</button></div>
+      </div>
+    </div>
+
+    <div id="w-linked" class="hidden">
+      <p class="warn hidden" id="w-absent"></p>
+      <div class="card" id="w-now">
+        <div class="hero">
+          <div class="emoji" id="w-emoji">⛅</div>
+          <div>
+            <div class="name" id="w-temp">—</div>
+            <div class="muted" id="w-cond"></div>
+          </div>
+        </div>
+        <div class="kv"><span data-i18n="settings.w_rain_hour">Pluie dans l’heure</span><span id="w-rain-hour">—</span></div>
+        <div class="kv"><span data-i18n="settings.w_prob">Probabilité de pluie</span><span id="w-prob">—</span></div>
+        <div class="kv"><span data-i18n="settings.w_rain_today">Pluie aujourd’hui</span><span id="w-rain-today">—</span></div>
+        <div class="kv"><span data-i18n="settings.w_wind">Vent moyen</span><span id="w-wind">—</span></div>
+        <div class="kv"><span data-i18n="settings.w_gusts">Rafales</span><span id="w-gusts">—</span></div>
+        <div class="kv"><span data-i18n="settings.w_humidity">Humidité</span><span id="w-hum">—</span></div>
+        <div class="kv"><span data-i18n="settings.w_minmax">Min / max du jour</span><span id="w-minmax">—</span></div>
+      </div>
+
+      <h3 data-i18n="settings.alerts">Vigilance Météo France</h3>
+      <div class="card" id="al-list"></div>
+
+      <h3 data-i18n="settings.w_source">Appareils Météo France</h3>
+      <div class="card grid2">
+        <label for="w-commune" data-i18n="settings.w_commune">Commune</label>
+        <select id="w-commune"></select>
+        <label for="w-department" data-i18n="settings.w_department">Département</label>
+        <select id="w-department"></select>
+      </div>
+      <p class="muted center" data-i18n="settings.w_credit"></p>
+    </div>
+    <div class="actions"><button class="btn light" id="w-refresh" data-i18n="settings.w_refresh">Actualiser</button></div>
+  </section>
+
+  <!-- ===================================================== Réglages -->
+  <section id="tab-options" class="panel hidden">
+    <h3 data-i18n="settings.sensor">Sonde extérieure</h3>
+    <div class="card">
+      <select id="o-sensor" class="full"></select>
+      <p class="muted" data-i18n="settings.sensor_hint">Lue toutes les 10 minutes. Une sonde à l’ombre et au nord donne les mesures les plus justes.</p>
+    </div>
+
+    <h3 data-i18n="settings.dates">Dates de référence (jour/mois)</h3>
+    <div class="card grid2" id="o-dates"></div>
+
+    <h3 data-i18n="settings.auto">Saison automatique</h3>
+    <div class="card">
+      <div class="grid2">
+        <label for="o-window" data-i18n="settings.window">Avance ou retard possible (jours, 0 = dates fixes)</label>
+        <input id="o-window" class="num" type="number" min="0" max="45" step="1">
+        <label for="o-meandays" data-i18n="settings.mean_days">Moyenne sur (jours)</label>
+        <input id="o-meandays" class="num" type="number" min="1" max="14" step="1">
+      </div>
+      <p class="muted" data-i18n="settings.thresholds_hint">Passage anticipé ou retardé quand la moyenne franchit le seuil :</p>
+      <div class="grid2" id="o-thresholds"></div>
+    </div>
+
+    <h3 data-i18n="settings.heatwave">Canicule</h3>
+    <div class="card">
+      <label class="check"><input type="checkbox" id="o-hw-auto"><span data-i18n="settings.hw_auto">Détection automatique (été uniquement)</span></label>
+      <div class="grid2">
+        <label for="o-hw-days" data-i18n="settings.hw_days">Sur les derniers (jours)</label>
+        <input id="o-hw-days" class="num" type="number" min="1" max="7" step="1">
+        <label for="o-hw-max" data-i18n="settings.hw_max">Moyenne des maxima ≥ (°C)</label>
+        <input id="o-hw-max" class="num" type="number" min="20" max="50" step="0.5">
+        <label for="o-hw-min" data-i18n="settings.hw_min">Moyenne des minima ≥ (°C)</label>
+        <input id="o-hw-min" class="num" type="number" min="10" max="35" step="0.5">
+        <label for="o-hw-hyst" data-i18n="settings.hw_hyst">Fin sous les seuils moins (°C)</label>
+        <input id="o-hw-hyst" class="num" type="number" min="0" max="5" step="0.5">
+      </div>
+      <p class="muted" data-i18n="settings.hw_hint">Seuils Météo-France de votre département : vigilance.meteofrance.fr. Le jour en cours compte à partir de 18 h.</p>
+    </div>
+
+    <div class="actions sticky">
+      <button class="btn primary" id="o-save" data-i18n="settings.save">Enregistrer</button>
+      <button class="btn light" id="o-defaults" data-i18n="settings.defaults">Valeurs par défaut</button>
+    </div>
+
+    <h3 data-i18n="settings.backup">Sauvegarde</h3>
+    <div class="card">
+      <p class="muted" data-i18n="settings.backup_hint">Copiez ce texte pour sauvegarder les réglages ; collez-en un autre et touchez « Restaurer » pour les remplacer.</p>
+      <textarea id="o-backup" rows="6" spellcheck="false"></textarea>
+      <div class="actions"><button class="btn danger" id="o-restore" data-i18n="settings.restore">Restaurer</button></div>
+    </div>
+    <p class="muted center footer" id="o-version"></p>
+  </section>
+
+  <div id="toast" class="toast hidden"></div>
+</div>
+<script src="settings.js"></script>
+</body>
+</html>

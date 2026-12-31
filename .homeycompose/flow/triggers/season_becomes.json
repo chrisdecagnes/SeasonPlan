@@ -1,0 +1,64 @@
+{
+  "title": {
+    "en": "The season becomes …",
+    "fr": "La saison devient …",
+    "nl": "Het seizoen wordt …",
+    "de": "Die Jahreszeit wird …"
+  },
+  "titleFormatted": {
+    "en": "The season becomes [[season]]",
+    "fr": "La saison devient [[season]]",
+    "nl": "Het seizoen wordt [[season]]",
+    "de": "Die Jahreszeit wird [[season]]"
+  },
+  "args": [
+    {
+      "type": "dropdown",
+      "name": "season",
+      "title": {
+        "en": "Season",
+        "fr": "Saison",
+        "nl": "Seizoen",
+        "de": "Jahreszeit"
+      },
+      "values": [
+        {
+          "id": "winter",
+          "title": {
+            "en": "winter",
+            "fr": "l’hiver",
+            "nl": "winter",
+            "de": "Winter"
+          }
+        },
+        {
+          "id": "spring",
+          "title": {
+            "en": "spring",
+            "fr": "le printemps",
+            "nl": "lente",
+            "de": "Frühling"
+          }
+        },
+        {
+          "id": "summer",
+          "title": {
+            "en": "summer",
+            "fr": "l’été",
+            "nl": "zomer",
+            "de": "Sommer"
+          }
+        },
+        {
+          "id": "autumn",
+          "title": {
+            "en": "autumn",
+            "fr": "l’automne",
+            "nl": "herfst",
+            "de": "Herbst"
+          }
+        }
+      ]
+    }
+  ]
+}

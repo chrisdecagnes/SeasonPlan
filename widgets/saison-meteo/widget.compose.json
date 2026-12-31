@@ -1,0 +1,40 @@
+{
+  "name": {
+    "en": "Season and weather",
+    "fr": "Saison et météo",
+    "nl": "Seizoen en weer",
+    "de": "Jahreszeit und Wetter"
+  },
+  "height": 180,
+  "transparent": false,
+  "settings": [
+    {
+      "id": "show_weather",
+      "type": "checkbox",
+      "value": true,
+      "title": {
+        "en": "Show the weather (Météo France app)",
+        "fr": "Afficher la météo (app Météo France)",
+        "nl": "Weer tonen (app Météo France)",
+        "de": "Wetter anzeigen (App Météo France)"
+      }
+    },
+    {
+      "id": "show_alerts",
+      "type": "checkbox",
+      "value": true,
+      "title": {
+        "en": "Show the weather warnings (Météo France app)",
+        "fr": "Afficher les vigilances (app Météo France)",
+        "nl": "Weerwaarschuwingen tonen (app Météo France)",
+        "de": "Wetterwarnungen anzeigen (App Météo France)"
+      }
+    }
+  ],
+  "api": {
+    "getState": {
+      "method": "GET",
+      "path": "/state"
+    }
+  }
+}
